@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="drawio" version="26.0.0">
+  <diagram name="A2A System Overview">
+    <mxGraphModel>
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ===== LEFT SIDE: INPUT ===== -->
+        <mxCell id="input" value="User submits a claim&#xa;(Vietnamese text + optional image)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="330" width="220" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== CENTER: LANGGRAPH ORCHESTRATOR ===== -->
+        <mxCell id="orch" value="LangGraph Orchestrator&#xa;(decides which agent runs next)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="380" y="330" width="240" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Arrow: input -> orchestrator -->
+        <mxCell id="e01" value="send claim" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=10;fontColor=#6c8ebf;" edge="1" parent="1" source="input" target="orch">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== RIGHT SIDE: RESULT ===== -->
+        <mxCell id="output" value="Final verdict&#xa;REAL or FAKE&#xa;+ rationale + citations" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="720" y="330" width="200" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Arrow: orchestrator -> output -->
+        <mxCell id="e02" value="verdict" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=10;fontColor=#82b366;" edge="1" parent="1" source="orch" target="output">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== TOP ROW: 10 AGENTS ===== -->
+        <mxCell id="a1" value="Search Agent&#xa;Generates queries&#xa;Searches the web" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="20" y="50" width="160" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="a2" value="Evaluate Agent&#xa;Runs AI models&#xa;(PhoBERT + COOLANT)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="210" y="50" width="160" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="a3" value="Real Source Agent&#xa;Finds evidence from&#xa;trusted news sites" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="410" y="50" width="160" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="a4" value="Fake Source Agent&#xa;Finds evidence from&#xa;fact-check websites" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="600" y="50" width="160" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="a5" value="Social Loop Agent&#xa;Searches social media&#xa;when evidence is weak" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="790" y="50" width="160" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="a6" value="Agreement Gate&#xa;Checks if evidence&#xa;agrees or conflicts" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="120" y="150" width="160" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="a7" value="Real Advocate&#xa;Argues: this is REAL" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="310" y="150" width="160" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="a8" value="Fake Advocate&#xa;Argues: this is FAKE" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="500" y="150" width="160" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="a9" value="Judge Agent&#xa;Weighs both arguments&#xa;+ evidence" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="690" y="150" width="160" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="a10" value="Conclusion Agent&#xa;Merges everything&#xa;into final verdict" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="870" y="150" width="160" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== A2A PROTOCOL LABEL ===== -->
+        <mxCell id="proto" value="Each agent is an independent HTTP service&#xa;They communicate via A2A protocol" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;fontColor=#666666;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="370" y="250" width="280" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== DOWN ARROWS: agents -> orchestrator ===== -->
+        <mxCell id="e1" value="calls agent" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.15;entryY=0;entryDx=0;entryDy=0;fontSize=9;fontColor=#666666;" edge="1" parent="1" source="a1" target="orch">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;fontSize=9;fontColor=#666666;" edge="1" parent="1" source="a2" target="orch">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.4;entryY=0;entryDx=0;entryDy=0;fontSize=9;fontColor=#666666;" edge="1" parent="1" source="a3" target="orch">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.55;entryY=0;entryDx=0;entryDy=0;fontSize=9;fontColor=#666666;" edge="1" parent="1" source="a4" target="orch">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.7;entryY=0;entryDx=0;entryDy=0;fontSize=9;fontColor=#666666;" edge="1" parent="1" source="a5" target="orch">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.3;entryY=0;entryDx=0;entryDy=0;fontSize=9;fontColor=#666666;" edge="1" parent="1" source="a6" target="orch">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.45;entryY=0;entryDx=0;entryDy=0;fontSize=9;fontColor=#666666;" edge="1" parent="1" source="a7" target="orch">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.6;entryY=0;entryDx=0;entryDy=0;fontSize=9;fontColor=#666666;" edge="1" parent="1" source="a8" target="orch">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.8;entryY=0;entryDx=0;entryDy=0;fontSize=9;fontColor=#666666;" edge="1" parent="1" source="a9" target="orch">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.9;entryY=0;entryDx=0;entryDy=0;fontSize=9;fontColor=#666666;" edge="1" parent="1" source="a10" target="orch">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== FLOW BETWEEN AGENTS (top row) ===== -->
+        <mxCell id="ea12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="a1" target="a2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ea34" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="a3" target="a4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== DEBATE CYCLE ===== -->
+        <mxCell id="edebate" value="debate" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=9;fontColor=#9673a6;dashed=1;" edge="1" parent="1" source="a7" target="a8">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== ROLES LEGEND ===== -->
+        <mxCell id="legend" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="60" y="430" width="600" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg-s" value="" style="rounded=1;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="legend">
+          <mxGeometry x="0" y="5" width="20" height="14" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg-st" value="Search &amp; Evidence" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;" vertex="1" parent="legend">
+          <mxGeometry x="28" y="2" width="110" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg-e" value="" style="rounded=1;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="legend">
+          <mxGeometry x="150" y="5" width="20" height="14" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg-et" value="Analysis &amp; Gate" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;" vertex="1" parent="legend">
+          <mxGeometry x="178" y="2" width="110" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg-d" value="" style="rounded=1;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="legend">
+          <mxGeometry x="300" y="5" width="20" height="14" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg-dt" value="Advocate (pro-REAL)" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;" vertex="1" parent="legend">
+          <mxGeometry x="328" y="2" width="130" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg-f" value="" style="rounded=1;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="legend">
+          <mxGeometry x="470" y="5" width="20" height="14" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg-ft" value="Advocate (pro-FAKE)" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;" vertex="1" parent="legend">
+          <mxGeometry x="498" y="2" width="130" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg-j" value="" style="rounded=1;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="legend">
+          <mxGeometry x="0" y="28" width="20" height="14" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg-jt" value="Decision &amp; Orchestration" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;" vertex="1" parent="legend">
+          <mxGeometry x="28" y="25" width="160" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg-u" value="" style="rounded=1;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="legend">
+          <mxGeometry x="200" y="28" width="20" height="14" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg-ut" value="Social / Fallback" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;" vertex="1" parent="legend">
+          <mxGeometry x="228" y="25" width="120" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg-i" value="" style="rounded=1;html=1;fillColor=#f5f5f5;strokeColor=#666666;dashed=1;" vertex="1" parent="legend">
+          <mxGeometry x="370" y="28" width="20" height="14" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg-it" value="A2A communication layer" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;" vertex="1" parent="legend">
+          <mxGeometry x="398" y="25" width="150" height="20" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
