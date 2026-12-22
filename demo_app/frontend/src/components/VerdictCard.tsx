@@ -24,13 +24,13 @@ export default function VerdictCard({
     const verdictColor = isReal
         ? 'text-green-600'
         : isNei
-        ? 'text-yellow-600'
-        : 'text-red-600';
+          ? 'text-yellow-600'
+          : 'text-red-600';
     const gaugeColor = isReal
         ? 'bg-green-500'
         : isNei
-        ? 'bg-yellow-400'
-        : 'bg-red-500';
+          ? 'bg-yellow-400'
+          : 'bg-red-500';
     const confidencePct = Math.round(verdict.confidence * 100);
     const [openPanel, setOpenPanel] = useState<DetailPanel>(null);
 
@@ -38,32 +38,53 @@ export default function VerdictCard({
         setOpenPanel(prev => (prev === panel ? null : panel));
 
     return (
-        <div className="bg-white rounded-xl shadow p-6">
-            <h2 className="text-lg font-semibold text-gray-800 mb-4">
-                Phán quyết
+        <section
+            aria-labelledby="verdict-heading"
+            className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7"
+        >
+            <h2
+                id="verdict-heading"
+                className="text-lg font-semibold text-slate-900"
+            >
+                Kết quả phân tích
             </h2>
 
             {/* Label + confidence */}
-            <div className="flex items-center gap-4 mb-4">
-                <span className={`text-4xl font-bold ${verdictColor}`}>
+            <div className="mt-5 flex flex-wrap items-end gap-x-4 gap-y-2">
+                <span
+                    className={`text-4xl font-bold tracking-tight ${verdictColor}`}
+                >
                     {verdict.verdict_label_vi}
                 </span>
-                <span className="text-gray-500 text-sm">{verdict.label}</span>
-                <span className="ml-auto text-gray-600 font-medium">
+                <span className="rounded-md bg-slate-100 px-2 py-1 text-xs font-semibold text-slate-600">
+                    {verdict.label}
+                </span>
+                <span className="ml-auto text-sm font-semibold text-slate-700">
                     {confidencePct}% tin cậy
                 </span>
             </div>
 
             {/* Confidence gauge */}
-            <div className="w-full bg-gray-200 rounded-full h-3 mb-6">
+            <div
+                role="meter"
+                aria-label="Mức độ tin cậy của hệ thống"
+                aria-valuenow={confidencePct}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                className="mt-4 h-2.5 w-full overflow-hidden rounded-full bg-slate-200"
+            >
                 <div
-                    className={`h-3 rounded-full transition-all ${gaugeColor}`}
+                    className={`h-full rounded-full transition-all ${gaugeColor}`}
                     style={{ width: `${confidencePct}%` }}
                 />
             </div>
+            <p className="mt-2 text-xs leading-5 text-slate-500">
+                Mức tin cậy tổng hợp từ các tín hiệu phân tích, không phải xác
+                suất chính xác tuyệt đối.
+            </p>
 
             {/* 30/30/40 weight breakdown bar — click segment to expand details */}
-            <div className="mb-6">
+            <div className="mt-6 border-t border-slate-200 pt-5">
                 <div className="text-sm font-medium text-gray-700 mb-2">
                     Phân bổ trọng số{' '}
                     <span className="text-gray-400 font-normal text-xs">
@@ -73,13 +94,16 @@ export default function VerdictCard({
                 <div className="flex rounded-lg h-10">
                     <button
                         type="button"
+                        aria-expanded={openPanel === 'coolant'}
+                        aria-controls="coolant-detail"
                         onClick={() => toggle('coolant')}
                         className={`group relative bg-teal-400 flex flex-col items-center justify-center text-white text-xs font-medium leading-tight cursor-pointer transition-opacity ${
                             openPanel === 'coolant'
                                 ? 'ring-2 ring-teal-600 ring-offset-1'
                                 : ''
                         }`}
-                        style={{ flex: weightBreakdown.coolant }}>
+                        style={{ flex: weightBreakdown.coolant }}
+                    >
                         <span>
                             COOLANT {Math.round(weightBreakdown.coolant * 100)}%
                         </span>
@@ -91,45 +115,64 @@ export default function VerdictCard({
                     </button>
                     <button
                         type="button"
+                        aria-expanded={openPanel === 'evidence'}
+                        aria-controls="evidence-detail"
                         onClick={() => toggle('evidence')}
                         className={`group relative bg-amber-400 flex items-center justify-center text-white text-xs font-medium cursor-pointer last:rounded-r-lg transition-opacity ${
                             openPanel === 'evidence'
                                 ? 'ring-2 ring-amber-600 ring-offset-1'
                                 : ''
                         }`}
-                        style={{ flex: weightBreakdown.evidence }}>
+                        style={{ flex: weightBreakdown.evidence }}
+                    >
                         Bằng chứng {Math.round(weightBreakdown.evidence * 100)}%
                     </button>
                 </div>
                 <p className="text-[11px] text-gray-400 mt-1">
-                    Điểm cuối = 0.30 × COOLANT + 0.15 × Bằng chứng + 0.50 × Tranh luận
-                    (dựa trên bằng chứng)
+                    Điểm cuối = 0.30 × COOLANT + 0.15 × Bằng chứng + 0.50 ×
+                    Tranh luận (dựa trên bằng chứng)
                 </p>
 
                 {/* ── Detail panels ──────────────────────────────────────────── */}
                 {openPanel === 'coolant' && (
-                    <CoolantDetail
-                        confidence={weightBreakdown.coolant}
-                        label={weightBreakdown.coolant_label}
-                        probabilities={weightBreakdown.coolant_probabilities}
-                        similarity={weightBreakdown.coolant_similarity}
-                        ambiguity={weightBreakdown.coolant_ambiguity}
-                        attention={weightBreakdown.coolant_attention}
-                    />
+                    <div id="coolant-detail">
+                        <CoolantDetail
+                            confidence={weightBreakdown.coolant}
+                            label={weightBreakdown.coolant_label}
+                            probabilities={
+                                weightBreakdown.coolant_probabilities
+                            }
+                            similarity={weightBreakdown.coolant_similarity}
+                            ambiguity={weightBreakdown.coolant_ambiguity}
+                            attention={weightBreakdown.coolant_attention}
+                        />
+                    </div>
                 )}
                 {openPanel === 'evidence' && (
-                    <EvidenceDetail
-                        credScore={weightBreakdown.evidence}
-                        breakdown={weightBreakdown.evidence_breakdown}
-                    />
+                    <div id="evidence-detail">
+                        <EvidenceDetail
+                            credScore={weightBreakdown.evidence}
+                            breakdown={weightBreakdown.evidence_breakdown}
+                        />
+                    </div>
                 )}
             </div>
 
             {/* Rationale */}
-            <p className="text-gray-700 mb-3">{verdict.rationale}</p>
-            <p className="text-gray-500 text-sm mb-4">
-                {verdict.recommendation}
-            </p>
+            <div className="mb-5 border-t border-slate-200 pt-5">
+                <h3 className="mb-2 text-sm font-semibold text-slate-800">
+                    Giải thích
+                </h3>
+                <p className="whitespace-pre-line text-sm leading-7 text-slate-700">
+                    {verdict.rationale}
+                </p>
+                {verdict.recommendation && (
+                    <p className="mt-4 rounded-lg bg-blue-50 p-3 text-sm leading-6 text-blue-900">
+                        <span className="font-semibold">Khuyến nghị: </span>
+                        {verdict.recommendation}
+                    </p>
+                )}
+            </div>
 
             {/* Tại sao? — structured explanation */}
             {verdict.explanation && (
@@ -152,7 +195,8 @@ export default function VerdictCard({
                                     href={url}
                                     target="_blank"
                                     rel="noreferrer"
-                                    className="text-blue-600 hover:underline text-sm truncate">
+                                    className="break-all text-sm leading-6 text-blue-700 underline decoration-blue-300 underline-offset-2 hover:text-blue-900"
+                                >
                                     {url}
                                 </a>
                             </li>
@@ -166,17 +210,19 @@ export default function VerdictCard({
                 <a
                     href={`http://localhost:8000/api/download/debate/${requestId}`}
                     download
-                    className="bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+                    className="bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium transition-colors"
+                >
                     Tải bản ghi tranh luận
                 </a>
                 <a
                     href={`http://localhost:8000/api/download/verdict/${requestId}`}
                     download
-                    className="bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+                    className="bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium transition-colors"
+                >
                     Tải bản phán quyết
                 </a>
             </div>
-        </div>
+        </section>
     );
 }
 
@@ -197,7 +243,9 @@ function ExplanationSection({
             <button
                 type="button"
                 onClick={() => setOpen(o => !o)}
-                className="w-full flex items-center justify-between px-4 py-3 bg-gray-50 hover:bg-gray-100 text-sm font-medium text-gray-700 transition-colors">
+                aria-expanded={open}
+                className="flex min-h-11 w-full items-center justify-between px-4 py-3 bg-slate-50 text-left text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-blue-500"
+            >
                 <span>🔍 Tại sao phán quyết này?</span>
                 <span className="text-gray-400">{open ? '▲' : '▼'}</span>
             </button>
@@ -215,7 +263,8 @@ function ExplanationSection({
                                     ([name, m]) => (
                                         <div
                                             key={name}
-                                            className="bg-gray-50 rounded-lg p-3">
+                                            className="bg-gray-50 rounded-lg p-3"
+                                        >
                                             <div className="flex items-center gap-2 mb-1">
                                                 <span className="font-medium uppercase text-xs text-gray-500">
                                                     {name}
@@ -227,9 +276,10 @@ function ExplanationSection({
                                                         m.label === 'REAL'
                                                             ? 'bg-green-100 text-green-700'
                                                             : m.label === 'NEI'
-                                                            ? 'bg-yellow-100 text-yellow-700'
-                                                            : 'bg-red-100 text-red-700'
-                                                    }`}>
+                                                              ? 'bg-yellow-100 text-yellow-700'
+                                                              : 'bg-red-100 text-red-700'
+                                                    }`}
+                                                >
                                                     {m.label}
                                                 </span>
                                                 <span className="text-gray-400 text-xs ml-auto">
@@ -251,7 +301,8 @@ function ExplanationSection({
                                                         .map(([lbl, prob]) => (
                                                             <div
                                                                 key={lbl}
-                                                                className="flex items-center gap-2">
+                                                                className="flex items-center gap-2"
+                                                            >
                                                                 <span className="w-24 text-xs text-gray-500">
                                                                     {lbl}
                                                                 </span>
@@ -259,10 +310,7 @@ function ExplanationSection({
                                                                     <div
                                                                         className="bg-blue-400 h-2 rounded-full"
                                                                         style={{
-                                                                            width: `${
-                                                                                prob *
-                                                                                100
-                                                                            }%`,
+                                                                            width: `${prob * 100}%`,
                                                                         }}
                                                                     />
                                                                 </div>
@@ -306,7 +354,8 @@ function ExplanationSection({
                                             'real_advocate'
                                                 ? 'text-blue-600'
                                                 : 'text-orange-600'
-                                        }`}>
+                                        }`}
+                                    >
                                         {explanation.debate_winner ===
                                         'real_advocate'
                                             ? 'Bảo vệ (THẬT)'
@@ -354,7 +403,8 @@ function ExplanationSection({
                                 ].map(({ label, value, color }) => (
                                     <div
                                         key={label}
-                                        className="flex items-center gap-2">
+                                        className="flex items-center gap-2"
+                                    >
                                         <span className="w-24 text-xs text-gray-500">
                                             {label}
                                         </span>
@@ -362,10 +412,7 @@ function ExplanationSection({
                                             <div
                                                 className={`${color} h-2 rounded-full`}
                                                 style={{
-                                                    width: `${Math.min(
-                                                        value * 100,
-                                                        100
-                                                    )}%`,
+                                                    width: `${Math.min(value * 100, 100)}%`,
                                                 }}
                                             />
                                         </div>
@@ -402,7 +449,8 @@ function CoolantDetail({
 }) {
     const THRESHOLD = 0.25;
     // map cosine similarity [-1, 1] -> [0, 100]%
-    const pos = (v: number) => `${Math.max(0, Math.min(100, ((v + 1) / 2) * 100))}%`;
+    const pos = (v: number) =>
+        `${Math.max(0, Math.min(100, ((v + 1) / 2) * 100))}%`;
     return (
         <div className="mt-3 bg-teal-50 border border-teal-200 rounded-lg p-4 text-sm">
             <div className="font-medium text-teal-800 mb-2">
@@ -458,7 +506,8 @@ function CoolantDetail({
                                         lbl === label
                                             ? 'text-teal-700'
                                             : 'text-gray-500'
-                                    }`}>
+                                    }`}
+                                >
                                     {lbl}
                                     {lbl === label && ' ✓'}
                                 </span>
@@ -478,8 +527,7 @@ function CoolantDetail({
 
             {ambiguity != null && (
                 <div className="text-xs text-gray-600 mb-2">
-                    Độ mơ hồ cross-modal:{' '}
-                    <b>{ambiguity.toFixed(2)}</b>{' '}
+                    Độ mơ hồ cross-modal: <b>{ambiguity.toFixed(2)}</b>{' '}
                     {ambiguity > 0.6
                         ? '(cao — model không chắc, nên cẩn trọng)'
                         : '(thấp — model khá tự tin)'}
@@ -516,8 +564,8 @@ function CoolantDetail({
 
             <p className="text-xs text-gray-400 mt-3">
                 Nhãn REAL khi similarity ≥ {THRESHOLD}, ngược lại FAKE · Đóng
-                góp 30% vào điểm cuối và là vũ khí lập luận cho cả hai phe
-                trong tranh luận.
+                góp 30% vào điểm cuối và là vũ khí lập luận cho cả hai phe trong
+                tranh luận.
             </p>
         </div>
     );
@@ -532,7 +580,7 @@ function EvidenceDetail({
 }) {
     if (!breakdown) {
         return (
-            <div className="mt-3 bg-amber-50 border border-amber-200 rounded-lg p-4 text-sm text-gray-500">
+            <div className="mt-3 bg-amber-50 border border-amber-200 rounded-lg p-4 text-sm text-amber-800">
                 Không có dữ liệu chi tiết.
             </div>
         );

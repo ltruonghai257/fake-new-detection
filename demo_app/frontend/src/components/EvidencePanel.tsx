@@ -28,13 +28,15 @@ function EvidenceItem({ item }: { item: Evidence }) {
                     href={item.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="text-blue-600 hover:underline text-sm font-medium line-clamp-2">
+                    className="text-sm font-medium leading-6 text-blue-700 underline decoration-blue-200 underline-offset-2 hover:text-blue-900 line-clamp-2"
+                >
                     {item.title || item.url}
                 </a>
                 <span
                     className={`text-xs px-2 py-0.5 rounded-full whitespace-nowrap ${
                         TIER_CLASSES[item.source_tier]
-                    }`}>
+                    }`}
+                >
                     {TIER_LABELS[item.source_tier]}
                 </span>
             </div>
@@ -52,28 +54,46 @@ export default function EvidencePanel({ evidenceReal, evidenceFake }: Props) {
     const items = activeTab === 'real' ? evidenceReal : evidenceFake;
 
     return (
-        <div className="bg-white rounded-xl shadow p-4">
-            <h2 className="text-lg font-semibold text-gray-800 mb-4">
-                Bằng chứng
+        <section
+            aria-labelledby="evidence-heading"
+            className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"
+        >
+            <h2
+                id="evidence-heading"
+                className="text-lg font-semibold text-slate-900"
+            >
+                Bằng chứng đối chiếu
             </h2>
             {/* Tabs (D-06) */}
-            <div className="flex gap-2 mb-4">
+            <div
+                role="tablist"
+                aria-label="Nhóm bằng chứng"
+                className="mt-4 flex gap-1 rounded-lg bg-slate-100 p-1"
+            >
                 <button
-                    className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                    role="tab"
+                    aria-selected={activeTab === 'real'}
+                    aria-controls="evidence-list"
+                    className={`min-h-10 flex-1 rounded-md px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 ${
                         activeTab === 'real'
-                            ? 'bg-blue-600 text-white'
-                            : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                            ? 'bg-white text-blue-800 shadow-sm'
+                            : 'text-slate-600 hover:text-slate-900'
                     }`}
-                    onClick={() => setActiveTab('real')}>
+                    onClick={() => setActiveTab('real')}
+                >
                     Nguồn ủng hộ ({evidenceReal.length})
                 </button>
                 <button
-                    className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                    role="tab"
+                    aria-selected={activeTab === 'fake'}
+                    aria-controls="evidence-list"
+                    className={`min-h-10 flex-1 rounded-md px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 ${
                         activeTab === 'fake'
-                            ? 'bg-blue-600 text-white'
-                            : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                            ? 'bg-white text-blue-800 shadow-sm'
+                            : 'text-slate-600 hover:text-slate-900'
                     }`}
-                    onClick={() => setActiveTab('fake')}>
+                    onClick={() => setActiveTab('fake')}
+                >
                     Nguồn phản bác ({evidenceFake.length})
                 </button>
             </div>
@@ -82,12 +102,16 @@ export default function EvidencePanel({ evidenceReal, evidenceFake }: Props) {
                     Không có bằng chứng
                 </p>
             ) : (
-                <div className="space-y-2">
+                <div
+                    id="evidence-list"
+                    role="tabpanel"
+                    className="mt-4 space-y-3"
+                >
                     {items.map((item, idx) => (
-                        <EvidenceItem key={idx} item={item} />
+                        <EvidenceItem key={item.url || idx} item={item} />
                     ))}
                 </div>
             )}
-        </div>
+        </section>
     );
 }

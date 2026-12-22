@@ -275,223 +275,294 @@ export default function App() {
     };
 
     return (
-        <div className="min-h-screen bg-gray-50 p-6 max-w-4xl mx-auto">
-            <h1 className="text-3xl font-bold text-gray-900 mb-6">
-                Kiểm tra tin giả
-            </h1>
+        <div className="min-h-screen bg-slate-100 px-4 py-8 sm:px-6 sm:py-12">
+            <div className="mx-auto max-w-3xl">
+                <header className="mb-8">
+                    <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-blue-700 text-white shadow-sm">
+                        <svg
+                            aria-hidden="true"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.8"
+                            className="h-6 w-6"
+                        >
+                            <path d="M12 3 4.5 6v5c0 4.6 3.1 8.2 7.5 10 4.4-1.8 7.5-5.4 7.5-10V6L12 3Z" />
+                            <path
+                                d="m9 12 2 2 4-4"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                            />
+                        </svg>
+                    </div>
+                    <h1 className="text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
+                        Kiểm tra tin giả
+                    </h1>
+                    <p className="mt-2 max-w-xl text-base leading-7 text-slate-600">
+                        Đối chiếu thông tin với nguồn báo chí và mô hình phân
+                        tích đa phương thức.
+                    </p>
+                </header>
 
-            {/* Submission form */}
-            <div className="bg-white rounded-xl shadow p-6 mb-6">
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Nhập câu cần kiểm tra
-                </label>
-                <textarea
-                    className="w-full border border-gray-300 rounded-lg p-3 mb-4 resize-none focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    rows={3}
-                    placeholder="Ví dụ: Vắc-xin COVID-19 gây ra bệnh tự kỷ..."
-                    value={statement}
-                    onChange={e => setStatement(e.target.value)}
-                    disabled={isStreaming}
-                />
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                    URL hình ảnh (tùy chọn)
-                </label>
-                <input
-                    type="url"
-                    className="w-full border border-gray-300 rounded-lg p-3 mb-4 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    placeholder="https://..."
-                    value={imageUrl}
-                    onChange={e => setImageUrl(e.target.value)}
-                    disabled={isStreaming}
-                />
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Hoặc chọn tệp hình ảnh
-                </label>
-                <input
-                    type="file"
-                    accept="image/*"
-                    className="w-full border border-gray-300 rounded-lg p-3 mb-4"
-                    onChange={handleFileChange}
-                    disabled={isStreaming}
-                />
-                {/* Image preview */}
-                {imagePreview && (
-                    <div className="mb-4">
-                        <div className="text-sm font-medium text-gray-700 mb-1">
-                            Xem trước hình ảnh
+                {/* Submission form */}
+                <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+                    <label
+                        htmlFor="statement"
+                        className="block text-sm font-semibold text-slate-800"
+                    >
+                        Nội dung cần kiểm tra
+                    </label>
+                    <p
+                        id="statement-hint"
+                        className="mt-1 text-sm text-slate-500"
+                    >
+                        Nhập một tuyên bố cụ thể để bắt đầu phân tích.
+                    </p>
+                    <textarea
+                        id="statement"
+                        aria-describedby="statement-hint"
+                        className="mt-3 mb-5 w-full resize-y rounded-lg border border-slate-300 bg-white p-3 leading-6 text-slate-900 placeholder:text-slate-500 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-100 disabled:bg-slate-50"
+                        rows={4}
+                        placeholder="Ví dụ: Vắc-xin COVID-19 gây ra bệnh tự kỷ..."
+                        value={statement}
+                        onChange={e => setStatement(e.target.value)}
+                        disabled={isStreaming}
+                    />
+                    <label
+                        htmlFor="image-url"
+                        className="block text-sm font-semibold text-slate-800"
+                    >
+                        Hình ảnh liên quan{' '}
+                        <span className="font-normal text-slate-500">
+                            (tùy chọn)
+                        </span>
+                    </label>
+                    <input
+                        id="image-url"
+                        type="url"
+                        className="mt-3 w-full rounded-lg border border-slate-300 p-3 text-slate-900 placeholder:text-slate-500 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-100 disabled:bg-slate-50"
+                        placeholder="https://..."
+                        value={imageUrl}
+                        onChange={e => setImageUrl(e.target.value)}
+                        disabled={isStreaming}
+                    />
+                    <div className="my-3 text-center text-xs text-slate-500">
+                        hoặc
+                    </div>
+                    <label
+                        htmlFor="image-file"
+                        className="flex min-h-11 cursor-pointer items-center justify-center rounded-lg border border-dashed border-slate-300 bg-slate-50 px-4 py-2 text-sm font-medium text-blue-800 transition-colors hover:border-blue-400 hover:bg-blue-50 focus-within:ring-2 focus-within:ring-blue-100"
+                    >
+                        Chọn ảnh từ thiết bị
+                    </label>
+                    <input
+                        id="image-file"
+                        type="file"
+                        accept="image/*"
+                        className="sr-only"
+                        onChange={handleFileChange}
+                        disabled={isStreaming}
+                    />
+                    {/* Image preview */}
+                    {imagePreview && (
+                        <div className="mt-4 overflow-hidden rounded-lg border border-slate-200 bg-slate-50">
+                            <img
+                                src={imagePreview}
+                                alt="Ảnh được chọn để kiểm tra"
+                                className="max-h-64 w-full object-contain"
+                            />
                         </div>
-                        <img
-                            src={imagePreview}
-                            alt="Preview"
-                            className="max-h-48 rounded-lg border border-gray-200 object-contain"
+                    )}
+                    {/* Ablation toggles */}
+                    <fieldset className="mt-6 border-t border-slate-200 pt-5">
+                        <legend className="pr-3 text-sm font-semibold text-slate-800">
+                            Phương pháp phân tích
+                        </legend>
+                        <div className="mt-2 flex flex-wrap gap-x-6 gap-y-3">
+                            <label className="flex items-center gap-2 cursor-pointer select-none">
+                                <input
+                                    type="checkbox"
+                                    checked={useCoolant}
+                                    onChange={e =>
+                                        setUseCoolant(e.target.checked)
+                                    }
+                                    disabled={isStreaming}
+                                    className="h-4 w-4 accent-teal-600"
+                                />
+                                <span className="text-sm text-gray-700">
+                                    COOLANT
+                                </span>
+                            </label>
+
+                            <label className="flex items-center gap-2 cursor-pointer select-none">
+                                <input
+                                    type="checkbox"
+                                    checked={useEvidence}
+                                    onChange={e =>
+                                        setUseEvidence(e.target.checked)
+                                    }
+                                    disabled={isStreaming}
+                                    className="h-4 w-4 accent-amber-600"
+                                />
+                                <span className="text-sm text-gray-700">
+                                    Bằng chứng
+                                </span>
+                            </label>
+                            {!useCoolant && !useEvidence && (
+                                <span className="text-xs text-amber-600">
+                                    ⚠ Cần ít nhất 1 thành phần
+                                </span>
+                            )}
+                        </div>
+                    </fieldset>
+
+                    <button
+                        className="mt-6 flex min-h-11 w-full items-center justify-center rounded-lg bg-blue-700 px-6 py-2.5 font-semibold text-white shadow-sm transition-colors hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-300 sm:w-auto"
+                        onClick={handleSubmit}
+                        disabled={
+                            isStreaming ||
+                            !statement.trim() ||
+                            (!useCoolant && !useEvidence)
+                        }
+                    >
+                        {isStreaming ? 'Đang phân tích…' : 'Bắt đầu kiểm tra'}
+                    </button>
+                </div>
+
+                {/* Error card */}
+                {isError && (
+                    <div
+                        role="alert"
+                        className="mt-6 flex flex-col gap-3 rounded-xl border border-red-200 bg-red-50 p-4 sm:flex-row sm:items-center sm:justify-between"
+                    >
+                        <div>
+                            <p className="font-semibold text-red-800">
+                                Không thể hoàn tất phân tích
+                            </p>
+                            <p className="mt-1 text-sm text-red-700">
+                                Kiểm tra kết nối backend rồi gửi lại nội dung.
+                            </p>
+                        </div>
+                        <button
+                            className="min-h-10 shrink-0 rounded-lg bg-red-700 px-4 py-2 text-sm font-medium text-white hover:bg-red-800 focus:outline-none focus:ring-2 focus:ring-red-600 focus:ring-offset-2"
+                            onClick={handleRetry}
+                        >
+                            Thử lại
+                        </button>
+                    </div>
+                )}
+
+                {/* Stage progress indicator (D-09) */}
+                {currentStage && (
+                    <div className="mt-6 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+                        <StageIndicator
+                            stages={STAGES}
+                            currentStage={currentStage}
+                            completedStages={completedStages}
                         />
                     </div>
                 )}
-                {/* Ablation toggles */}
-                <div className="flex items-center gap-6 mb-4">
-                    <span className="text-sm font-medium text-gray-600">
-                        Mô hình:
-                    </span>
-                    <label className="flex items-center gap-2 cursor-pointer select-none">
-                        <input
-                            type="checkbox"
-                            checked={useCoolant}
-                            onChange={e => setUseCoolant(e.target.checked)}
-                            disabled={isStreaming}
-                            className="w-4 h-4 accent-teal-500"
-                        />
-                        <span className="text-sm text-gray-700">COOLANT</span>
-                    </label>
-                    <span className="text-gray-300">|</span>
-                    <label className="flex items-center gap-2 cursor-pointer select-none">
-                        <input
-                            type="checkbox"
-                            checked={useEvidence}
-                            onChange={e => setUseEvidence(e.target.checked)}
-                            disabled={isStreaming}
-                            className="w-4 h-4 accent-amber-500"
-                        />
-                        <span className="text-sm text-gray-700">
-                            Bằng chứng
-                        </span>
-                    </label>
-                    {!useCoolant && !useEvidence && (
-                        <span className="text-xs text-amber-600">
-                            ⚠ Cần ít nhất 1 thành phần
-                        </span>
-                    )}
-                </div>
 
-                <button
-                    className="bg-blue-600 hover:bg-blue-700 disabled:bg-blue-300 text-white font-semibold px-6 py-2 rounded-lg transition-colors"
-                    onClick={handleSubmit}
-                    disabled={
-                        isStreaming ||
-                        !statement.trim() ||
-                        (!useCoolant && !useEvidence)
-                    }>
-                    {isStreaming ? 'Đang kiểm tra...' : 'Kiểm tra'}
-                </button>
-            </div>
+                {/* Stage logs — running summary of what each step collected */}
+                {stageLogs.length > 0 && (
+                    <details className="mt-6 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+                        <summary className="cursor-pointer text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            Nhật ký xử lý{' '}
+                            <span className="font-normal text-slate-500">
+                                ({stageLogs.length})
+                            </span>
+                        </summary>
+                        <ul className="mt-4 space-y-3 text-sm leading-6 text-slate-600">
+                            {stageLogs.map((log, i) => (
+                                <li key={i}>
+                                    <span className="mb-1 block text-xs font-medium uppercase tracking-wide text-slate-500">
+                                        {log.stage}
+                                    </span>
+                                    <span>{log.message}</span>
+                                </li>
+                            ))}
+                        </ul>
+                    </details>
+                )}
 
-            {/* Error card */}
-            {isError && (
-                <div className="bg-red-50 border border-red-300 rounded-xl p-4 mb-6 flex items-center justify-between">
-                    <span className="text-red-700">
-                        Đã xảy ra lỗi. Vui lòng thử lại.
-                    </span>
-                    <button
-                        className="bg-red-600 hover:bg-red-700 text-white px-4 py-1 rounded-lg text-sm"
-                        onClick={handleRetry}>
-                        Thử lại
-                    </button>
-                </div>
-            )}
-
-            {/* Stage progress indicator (D-09) */}
-            {currentStage && (
-                <div className="mb-6">
-                    <StageIndicator
-                        stages={STAGES}
-                        currentStage={currentStage}
-                        completedStages={completedStages}
-                    />
-                </div>
-            )}
-
-            {/* Stage logs — running summary of what each step collected */}
-            {stageLogs.length > 0 && (
-                <div className="bg-white rounded-xl shadow p-4 mb-6">
-                    <div className="text-sm font-medium text-gray-700 mb-2">
-                        Nhật ký xử lý
-                    </div>
-                    <ul className="space-y-1 text-sm text-gray-600 font-mono">
-                        {stageLogs.map((log, i) => (
-                            <li key={i} className="flex gap-2">
-                                <span className="text-gray-400 shrink-0">
-                                    [{log.stage}]
-                                </span>
-                                <span>{log.message}</span>
-                            </li>
-                        ))}
-                    </ul>
-                </div>
-            )}
-
-            {/* Model verification results (COOLANT) */}
-            {modelResults.length > 0 && (
-                <div className="bg-white rounded-xl shadow p-4 mb-6">
-                    <div className="text-sm font-semibold text-gray-700 mb-3">
-                        Kết quả kiểm định mô hình
-                    </div>
-                    <div className="flex flex-wrap gap-3">
-                        {modelResults.map(r => {
-                            const isReal = r.label === 'REAL';
-                            return (
-                                <div
-                                    key={r.model}
-                                    className={[
-                                        'flex-1 min-w-[140px] rounded-lg border px-4 py-3',
-                                        isReal
-                                            ? 'border-green-300 bg-green-50'
-                                            : 'border-red-300 bg-red-50',
-                                    ].join(' ')}>
-                                    <div className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">
-                                        {r.model}
-                                    </div>
+                {/* Model verification results (COOLANT) */}
+                {modelResults.length > 0 && (
+                    <div className="mt-6 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+                        <h2 className="mb-3 text-base font-semibold text-slate-800">
+                            Kết quả kiểm định mô hình
+                        </h2>
+                        <div className="flex flex-wrap gap-3">
+                            {modelResults.map(r => {
+                                const isReal = r.label === 'REAL';
+                                return (
                                     <div
-                                        className={`text-base font-bold ${
+                                        key={r.model}
+                                        className={[
+                                            'flex-1 min-w-[140px] rounded-lg border px-4 py-3',
                                             isReal
-                                                ? 'text-green-700'
-                                                : 'text-red-700'
-                                        }`}>
-                                        {isReal ? 'THẬT' : 'GIẢ'}
+                                                ? 'border-green-300 bg-green-50'
+                                                : 'border-red-300 bg-red-50',
+                                        ].join(' ')}
+                                    >
+                                        <div className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">
+                                            {r.model}
+                                        </div>
+                                        <div
+                                            className={`text-base font-bold ${
+                                                isReal
+                                                    ? 'text-green-700'
+                                                    : 'text-red-700'
+                                            }`}
+                                        >
+                                            {isReal ? 'THẬT' : 'GIẢ'}
+                                        </div>
+                                        <div className="text-xs text-gray-500 mt-0.5">
+                                            {Math.round(r.confidence * 100)}% tự
+                                            tin
+                                        </div>
                                     </div>
-                                    <div className="text-xs text-gray-500 mt-0.5">
-                                        {Math.round(r.confidence * 100)}% tự tin
-                                    </div>
-                                </div>
-                            );
-                        })}
+                                );
+                            })}
+                        </div>
                     </div>
-                </div>
-            )}
+                )}
 
-            {/* Debate transcript */}
-            {(allTurns.length > 0 || currentTurnAgent) && (
-                <div className="mb-6">
-                    <DebateTranscript
-                        turns={allTurns}
-                        currentTurnAgent={currentTurnAgent}
-                        currentTurnText={currentTurnText}
-                        weightBreakdown={weightBreakdown}
-                        showBadges={showBadges}
-                        debateConverged={debateConverged}
-                        debateAgreedVerdict={debateAgreedVerdict}
-                    />
-                </div>
-            )}
+                {/* Debate transcript */}
+                {(allTurns.length > 0 || currentTurnAgent) && (
+                    <div className="mt-6">
+                        <DebateTranscript
+                            turns={allTurns}
+                            currentTurnAgent={currentTurnAgent}
+                            currentTurnText={currentTurnText}
+                            weightBreakdown={weightBreakdown}
+                            showBadges={showBadges}
+                            debateConverged={debateConverged}
+                            debateAgreedVerdict={debateAgreedVerdict}
+                        />
+                    </div>
+                )}
 
-            {/* Verdict card */}
-            {verdict && requestId && (
-                <div className="mb-6">
-                    <VerdictCard
-                        verdict={verdict}
-                        weightBreakdown={weightBreakdown!}
-                        requestId={requestId}
-                    />
-                </div>
-            )}
+                {/* Verdict card */}
+                {verdict && requestId && (
+                    <div className="mt-6">
+                        <VerdictCard
+                            verdict={verdict}
+                            weightBreakdown={weightBreakdown!}
+                            requestId={requestId}
+                        />
+                    </div>
+                )}
 
-            {/* Evidence panel — revealed with verdict (D-05) */}
-            {showEvidence && (
-                <div className="mb-6">
-                    <EvidencePanel
-                        evidenceReal={evidenceReal}
-                        evidenceFake={evidenceFake}
-                    />
-                </div>
-            )}
+                {/* Evidence panel — revealed with verdict (D-05) */}
+                {showEvidence && (
+                    <div className="mt-6">
+                        <EvidencePanel
+                            evidenceReal={evidenceReal}
+                            evidenceFake={evidenceFake}
+                        />
+                    </div>
+                )}
+            </div>
         </div>
     );
 }

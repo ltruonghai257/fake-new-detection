@@ -24,7 +24,8 @@ function VerdictBadge({
                 isReal
                     ? 'bg-green-100 text-green-700 border border-green-300'
                     : 'bg-red-100 text-red-700 border border-red-300',
-            ].join(' ')}>
+            ].join(' ')}
+        >
             {isReal ? '✓ THẬT' : '✗ GIẢ'}
         </span>
     );
@@ -48,14 +49,16 @@ function TurnBubble({
 
     return (
         <div
-            className={`flex ${isReal ? 'justify-start' : 'justify-end'} mb-3`}>
+            className={`flex ${isReal ? 'justify-start' : 'justify-end'} mb-3`}
+        >
             <div
                 className={[
-                    'max-w-[75%] rounded-xl p-4',
+                    'max-w-[92%] rounded-xl border p-4 shadow-sm sm:max-w-[85%]',
                     isReal
-                        ? 'bg-blue-50 border-l-4 border-blue-500'
-                        : 'bg-orange-50 border-r-4 border-orange-500',
-                ].join(' ')}>
+                        ? 'border-blue-200 bg-blue-50'
+                        : 'border-orange-200 bg-orange-50',
+                ].join(' ')}
+            >
                 {/* Header: role + round + verdict badge + confidence */}
                 <div className="flex items-center gap-2 mb-1 flex-wrap">
                     <span className="text-xs font-semibold text-gray-500">
@@ -73,7 +76,7 @@ function TurnBubble({
                 </div>
 
                 {/* Argument text */}
-                <p className="text-gray-800 text-sm whitespace-pre-wrap">
+                <p className="whitespace-pre-wrap text-sm leading-6 text-slate-800">
                     {turn.text}
                 </p>
 
@@ -115,8 +118,11 @@ export default function DebateTranscript({
     const isCurrentReal = currentTurnAgent === 'real_advocate';
 
     return (
-        <div className="bg-white rounded-xl shadow p-4">
-            <h2 className="text-lg font-semibold text-gray-800 mb-4">
+        <section
+            aria-label="Nội dung tranh luận"
+            className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"
+        >
+            <h2 className="mb-5 text-lg font-semibold text-slate-900">
                 Tranh luận
             </h2>
 
@@ -134,14 +140,16 @@ export default function DebateTranscript({
                 <div
                     className={`flex ${
                         isCurrentReal ? 'justify-start' : 'justify-end'
-                    } mb-3`}>
+                    } mb-3`}
+                >
                     <div
                         className={[
-                            'max-w-[75%] rounded-xl p-4',
+                            'max-w-[92%] rounded-xl border p-4 shadow-sm sm:max-w-[85%]',
                             isCurrentReal
-                                ? 'bg-blue-50 border-l-4 border-blue-500'
-                                : 'bg-orange-50 border-r-4 border-orange-500',
-                        ].join(' ')}>
+                                ? 'border-blue-200 bg-blue-50'
+                                : 'border-orange-200 bg-orange-50',
+                        ].join(' ')}
+                    >
                         <div className="text-xs font-semibold text-gray-500 mb-1">
                             {isCurrentReal ? 'Bảo vệ' : 'Phản biện'} · Đang
                             viết...
@@ -162,7 +170,8 @@ export default function DebateTranscript({
                         debateAgreedVerdict === 'REAL'
                             ? 'bg-green-50 border border-green-300 text-green-800'
                             : 'bg-red-50 border border-red-300 text-red-800',
-                    ].join(' ')}>
+                    ].join(' ')}
+                >
                     <span className="text-base">
                         {debateAgreedVerdict === 'REAL' ? '✅' : '❌'}
                     </span>
@@ -172,6 +181,6 @@ export default function DebateTranscript({
                     </strong>
                 </div>
             )}
-        </div>
+        </section>
     );
 }
