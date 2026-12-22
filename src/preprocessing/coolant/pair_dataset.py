@@ -31,14 +31,19 @@ class CoolantPairDataset(Dataset):
         self,
         hdf5_path: str,
         device: Optional[Union[str, torch.device]] = None,
+        preload: bool = False,
     ):
         self.hdf5_path = Path(hdf5_path)
         self.device = get_device(str(device) if device else None)
+        self._captions = self._images = None
 
         with h5py.File(self.hdf5_path, "r") as f:
             self.n_samples = f["caption_features"].shape[0]
             self.caption_shape = f["caption_features"].shape[1:]
             self.image_shape = f["image_features"].shape[1:]
+            if preload:
+                self._captions = f["caption_features"][:]
+                self._images = f["image_features"][:]
 
             # Load article IDs for avoiding same-article negatives
             if "article_ids" in f:
@@ -54,10 +59,13 @@ class CoolantPairDataset(Dataset):
         return self.n_samples
 
     def __getitem__(self, idx: int) -> Tuple[torch.Tensor, torch.Tensor, int]:
-        with h5py.File(self.hdf5_path, "r") as f:
-            caption = f["caption_features"][idx]
-            image = f["image_features"][idx]
-            article_id = self.article_ids[idx]
+        if self._captions is not None:
+            caption, image = self._captions[idx], self._images[idx]
+        else:
+            with h5py.File(self.hdf5_path, "r") as f:
+                caption = f["caption_features"][idx]
+                image = f["image_features"][idx]
+        article_id = self.article_ids[idx]
 
         # Caption: transpose [seq_len, 768] -> [768, seq_len] for Conv1d
         caption_tensor = torch.from_numpy(caption).float().transpose(0, 1)
@@ -74,6 +82,7 @@ def create_coolant_dataloaders(
     dev_path: str,
     test_path: str,
     batch_size: int = 32,
+    preload: bool = False,
 ) -> Tuple[dict, dict]:
     """
     Create DataLoaders for COOLANT training.
@@ -84,9 +93,9 @@ def create_coolant_dataloaders(
     Returns:
         (loaders_dict, datasets_dict)
     """
-    train_ds = CoolantPairDataset(train_path)
-    dev_ds = CoolantPairDataset(dev_path)
-    test_ds = CoolantPairDataset(test_path)
+    train_ds = CoolantPairDataset(train_path, preload=preload)
+    dev_ds = CoolantPairDataset(dev_path, preload=preload)
+    test_ds = CoolantPairDataset(test_path, preload=preload)
 
     loaders = {
         "train": DataLoader(
