@@ -106,7 +106,7 @@ async def sse_stream(
     request_id: str,
     statement: str,
     image_path: str | None,
-    use_phobert: bool = True,
+    use_phobert: bool = False,
     use_coolant: bool = True,
     use_evidence: bool = True,
 ) -> AsyncGenerator[str, None]:
@@ -261,14 +261,6 @@ async def sse_stream(
 
             # Extract per-model labels and probabilities for UI display
             model_results = accumulated.get("model_results") or []
-            phobert_result = next(
-                (
-                    r
-                    for r in model_results
-                    if r.get("model") == "phobert_vifactcheck" and r.get("available")
-                ),
-                None,
-            )
             coolant_result = next(
                 (
                     r
@@ -287,18 +279,6 @@ async def sse_stream(
             consistency_score = max(0.1, accumulated.get("consistency_score", 0.1))
 
             weight_breakdown = dict(accumulated.get("weight_breakdown") or {})
-            weight_breakdown["phobert_label"] = (
-                phobert_result.get("label") if phobert_result else None
-            )
-            weight_breakdown["phobert_probabilities"] = (
-                phobert_result.get("probabilities") if phobert_result else None
-            )
-            weight_breakdown["phobert_evidence_text"] = (
-                phobert_result.get("evidence_text") if phobert_result else None
-            )
-            weight_breakdown["phobert_workflow_steps"] = (
-                phobert_result.get("workflow_steps") if phobert_result else None
-            )
             weight_breakdown["coolant_label"] = (
                 coolant_result.get("label") if coolant_result else None
             )

@@ -1,6 +1,6 @@
 """Agreement gate: evidence-credibility gate that optionally skips debate.
 
-Models (PhoBERT/COOLANT) are no longer inputs to this gate — they are
+Models (COOLANT) are no longer inputs to this gate — they are
 evidence-grade signals consumed by the advocates and judge, not a gateway.
 The gate scores only the retrieved evidence; model confidences are reported
 in ``weight_breakdown`` for observability but do not affect the score.
@@ -18,14 +18,9 @@ from ..state import FactCheckState
 def agreement_gate(state: FactCheckState) -> dict:
     """Compute evidence-credibility score. Skip debate if above threshold (AGREE-03)."""
     # Model results are reported for observability only — they never gate.
-    ph_conf = 0.0
     co_conf = 0.0
     for result in state.get("model_results", []):
-        if not result.get("available"):
-            continue
-        if result.get("model") == "phobert_vifactcheck":
-            ph_conf = result.get("confidence", 0.0)
-        elif result.get("model") == "coolant":
+        if result.get("available") and result.get("model") == "coolant":
             co_conf = result.get("confidence", 0.0)
 
     # AGREE-02: Evidence credibility score
@@ -70,7 +65,6 @@ def agreement_gate(state: FactCheckState) -> dict:
     return {
         "agreement_score": round(agreement_score, 4),
         "weight_breakdown": {
-            "phobert": ph_conf,
             "coolant": co_conf,
             "evidence": round(cred, 4),
         },
@@ -85,41 +79,27 @@ def agreement_gate(state: FactCheckState) -> dict:
 def route_after_agreement(state: FactCheckState) -> str:
     """Route after agreement gate.
 
-    Debate is only meaningful when all three reference signals are present:
-    - COOLANT gives a confident signal (REAL or FAKE, confidence >= threshold).
-      A confident FAKE (image-text mismatch) is exactly what advocates must
-      argue over, so it no longer skips debate.
-    - PhoBERT is available to cross-check the textual claim.
-    - Evidence has been retrieved.
-
-    If any of these is missing, or COOLANT is low-confidence, route straight to
-    judge (verdict with evidence + PhoBERT).
+    COOLANT available:
+    - REAL (any confidence) -> debate.
+    - FAKE with confidence >= threshold -> judge (stop and conclude).
+    - FAKE with confidence below threshold -> debate.
+    COOLANT unavailable: fall back to the evidence-credibility gate.
     """
-    model_results = state.get("model_results", [])
-    coolant = None
-    phobert_available = False
-    for m in model_results:
-        if m.get("model") == "coolant" and m.get("available"):
-            coolant = m
-        elif m.get("model") == "phobert_vifactcheck" and m.get("available"):
-            phobert_available = True
-
-    evidence_real = state.get("evidence_real") or []
-    evidence_fake = state.get("evidence_fake") or []
-    has_evidence = bool(evidence_real or evidence_fake)
+    coolant = next(
+        (
+            m
+            for m in state.get("model_results", [])
+            if m.get("model") == "coolant" and m.get("available")
+        ),
+        None,
+    )
 
     if coolant is not None:
         label = str(coolant.get("label", "")).upper()
         conf = coolant.get("confidence", 0.0)
-        if (
-            label in ("REAL", "FAKE")
-            and conf >= settings.coolant_debate_threshold
-            and phobert_available
-            and has_evidence
-        ):
-            return "debate"
-        # Low-confidence COOLANT / missing PhoBERT or evidence
-        return "judge"
+        if label == "FAKE" and conf >= settings.coolant_debate_threshold:
+            return "judge"
+        return "debate"
 
     # No COOLANT signal — use the evidence-credibility gate
     agreement_score = state.get("agreement_score", 0.0)

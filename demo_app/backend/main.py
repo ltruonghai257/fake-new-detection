@@ -54,7 +54,7 @@ _pending: dict[str, dict] = {}
 
 @app.on_event("startup")
 async def _warmup_models() -> None:
-    """Load PhoBERT and COOLANT weights in the background.
+    """Load COOLANT weights in the background.
 
     Not awaited: startup completes immediately; the first request may still
     wait if it arrives before loading finishes.
@@ -63,9 +63,9 @@ async def _warmup_models() -> None:
     import time
 
     def _load():
-        from factcheck_agents.agents.verify_agent import _coolant, _phobert
+        from factcheck_agents.agents.verify_agent import _coolant
 
-        for name, get in (("PhoBERT", _phobert), ("COOLANT", _coolant)):
+        for name, get in (("COOLANT", _coolant),):
             t0 = time.time()
             ok = get().load()
             print(f"[warmup] {name} loaded={ok} in {time.time() - t0:.1f}s", flush=True)
@@ -96,7 +96,6 @@ async def analyze(
     statement: Annotated[str, Form()],
     image_url: Annotated[str | None, Form()] = None,
     image_file: Annotated[UploadFile | None, File()] = None,
-    use_phobert: Annotated[str, Form()] = "true",
     use_coolant: Annotated[str, Form()] = "true",
     use_evidence: Annotated[str, Form()] = "true",
 ) -> dict:
@@ -119,7 +118,6 @@ async def analyze(
     _pending[request_id] = {
         "statement": statement,
         "image_path": image_path,
-        "use_phobert": use_phobert.lower() != "false",
         "use_coolant": use_coolant.lower() != "false",
         "use_evidence": use_evidence.lower() != "false",
     }
@@ -140,7 +138,7 @@ async def stream(request_id: str) -> StreamingResponse:
             request_id,
             params["statement"],
             params.get("image_path"),
-            use_phobert=params.get("use_phobert", True),
+            use_phobert=False,
             use_coolant=params.get("use_coolant", True),
             use_evidence=params.get("use_evidence", True),
         ),

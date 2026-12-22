@@ -30,7 +30,7 @@ REAL_ADVOCATE_PROMPT = (
     "Mục tiêu: mỗi lượt phải đẩy tranh luận tiến lên, không dậm chân.\n\n"
     "ĐẦU VÀO (trong tin nhắn user):\n"
     "- CLAIM: nội dung cần xác minh.\n"
-    "- TÍN HIỆU MODEL: PhoBERT chỉ là tham khảo YẾU (độ tin cậy thấp) — đừng dùng nó làm trụ cột; ưu tiên BẰNG CHỨNG và COOLANT. PhoBERT đo độ đúng của claim theo văn bản; COOLANT đo mức nhất quán "
+    "- TÍN HIỆU MODEL: COOLANT đo mức nhất quán "
     "giữa claim và ảnh ('FAKE' = ảnh và claim không khớp, chưa kết luận tin giả). "
     "Luận điểm tham chiếu, không phải kết luận sự thật.\n"
     "- VŨ KHÍ COOLANT (DÀNH RIÊNG CHO BẠN): hướng dẫn cách DÙNG COOLANT để củng cố lập "
@@ -73,7 +73,7 @@ FAKE_ADVOCATE_PROMPT = (
     "Mục tiêu: mỗi lượt phải đẩy tranh luận tiến lên, không dậm chân.\n\n"
     "ĐẦU VÀO (trong tin nhắn user):\n"
     "- CLAIM: nội dung cần xác minh.\n"
-    "- TÍN HIỆU MODEL: PhoBERT chỉ là tham khảo YẾU (độ tin cậy thấp) — đừng dùng nó làm trụ cột; ưu tiên BẰNG CHỨNG và COOLANT. PhoBERT đo độ đúng của claim theo văn bản; COOLANT đo mức nhất quán "
+    "- TÍN HIỆU MODEL: COOLANT đo mức nhất quán "
     "giữa claim và ảnh ('FAKE' = ảnh và claim không khớp, chưa kết luận tin giả). "
     "Luận điểm tham chiếu, không phải kết luận sự thật.\n"
     "- VŨ KHÍ COOLANT (DÀNH RIÊNG CHO BẠN): hướng dẫn cách DÙNG COOLANT để tấn công "
@@ -154,9 +154,6 @@ def _format_model_results(results: List[dict]) -> str:
 
 
 _MODEL_ROLES = {
-    "phobert_vifactcheck": (
-        "tín hiệu fact-check VĂN BẢN — đánh giá claim có đúng sự thật theo dữ liệu đã học"
-    ),
     "coolant": (
         "đo mức độ NHẤT QUÁN giữa claim và hình ảnh — 'FAKE' nghĩa là claim và ảnh "
         "không khớp nhau, CHƯA phải kết luận tin giả"
@@ -347,7 +344,7 @@ def _format_coolant_for_role(
                 "MẠNH. Dùng kết quả này làm trụ cột: 'Phân tích đa phương thức COOLANT "
                 f"cho thấy text và ảnh khớp nhau với confidence {confidence:.1%} — "
                 "điều này củng cố tính xác thực của claim ở cấp độ trực quan.' Kết hợp "
-                "với PhoBERT để tạo thế 'cả hai model cùng xác nhận'.\n"
+                "với BẰNG CHỨNG WEB để củng cố lập luận.\n"
                 "→ ĐIỂM YẾU CẦN PHÒNG THỦ: đối thủ sẽ nói COOLANT chỉ đo consistency, "
                 "không đo sự thật. Phản bác: 'Consistency giữa text và ảnh là một trong "
                 "những tín hiệu mạnh nhất để phát hiện tin giả — tin giả thường dùng ảnh "
@@ -359,7 +356,7 @@ def _format_coolant_for_role(
                 "nhận kết quả. Thay vào đó, GIỚI HẠN PHẠM VI: 'COOLANT chỉ đánh giá "
                 "consistency text-ảnh, không đánh giá sự thật của claim. Một ảnh không "
                 f"khớp không có nghĩa claim sai — có thể ảnh bị gán nhầm.' Chuyển "
-                "hướng tranh luận sang BẰNG CHỨNG VĂN BẢN và PHOBERT.\n"
+                "hướng tranh luận sang BẰNG CHỨNG VĂN BẢN.\n"
                 "→ ĐIỂM YẾU ĐỐI THỦ: nếu ambiguity CAO, lập luận: 'COOLANT không tự "
                 "tin — không thể dùng kết quả này làm bằng chứng quyết định.'"
             )
@@ -383,7 +380,7 @@ def _format_coolant_for_role(
                 "GIỚI HẠN PHẠM VI: 'COOLANT chỉ kiểm tra consistency text-ảnh — "
                 "một ảnh khớp với text không chứng minh claim đúng. Tin giả tinh vi "
                 "thường dùng ảnh thật nhưng ghép với context sai.' Chuyển hướng sang "
-                f"PHOBERT và BẰNG CHỨNG WEB.\n"
+                "BẰNG CHỨNG WEB.\n"
                 "→ KHAI THÁC AMBIGUITY: nếu ambiguity weight cao, lập luận: 'COOLANT "
                 "có độ không chắc chắn cao — không thể coi đây là tín hiệu REAL đáng "
                 "tin cậy.'"

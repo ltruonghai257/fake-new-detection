@@ -14,7 +14,6 @@ from typing import Any, List, Optional
 
 from ..config import settings
 from ..state import (
-    FAKE_MODEL_LABELS,
     REAL_MODEL_LABELS,
     Evidence,
     FactCheckState,
@@ -79,7 +78,7 @@ _JUDGE_SYSTEM_PROMPT_DEFAULT = (
     "Chỉ đánh giá trên dữ liệu được cung cấp, không dùng kiến thức ngoài.\n\n"
     "ĐẦU VÀO (trong tin nhắn user):\n"
     "- CLAIM cần xác minh\n"
-    "- TÍN HIỆU MODEL: PhoBERT chỉ là tham khảo YẾU (độ tin cậy thấp) — đừng dùng nó làm trụ cột; ưu tiên BẰNG CHỨNG và COOLANT. PhoBERT đo độ đúng của claim theo văn bản; COOLANT đo mức nhất quán "
+        "- TÍN HIỆU MODEL: ưu tiên BẰNG CHỨNG; COOLANT đo mức nhất quán "
     "giữa claim và ảnh ('FAKE' = ảnh và claim không khớp, chưa kết luận tin giả). "
     "Luận điểm tham chiếu, không phải kết luận sự thật.\n"
     "- BẰNG CHỨNG web kèm tier; BIÊN BẢN TRANH LUẬN hai phe; trạng thái hội tụ (nếu có)\n\n"
@@ -90,9 +89,9 @@ _JUDGE_SYSTEM_PROMPT_DEFAULT = (
     "   - evidence_grounding: có bám dữ liệu đã cho không — trừ mạnh nếu bịa số liệu/nguồn\n"
     "2. Xác định bên thắng theo điểm: 'real_advocate' | 'fake_advocate' | 'tie'.\n"
     "3. Viết explanation bằng tiếng Việt gồm: model_summary (từng model cho tín hiệu gì — "
-    "hai model đo hai khía cạnh khác nhau, kết quả khác nhau không hẳn là mâu thuẫn), "
+    "COOLANT đo mức nhất quán claim–ảnh, không phải sự thật của claim), "
     "debate_winner (kèm lý do), evidence_summary, confidence_breakdown "
-    "(bốn trọng số thực, cộng = 1.0).\n\n"
+    "(ba trọng số thực, cộng = 1.0).\n\n"
     "Nếu debate_converged=true: agreed_verdict là tiên nghiệm tham chiếu, không thay thế "
     "việc chấm chất lượng lập luận thực tế.\n\n"
     "ĐẦU RA — DUY NHẤT một object JSON hợp lệ, không markdown, không văn bản trước/sau:\n"
@@ -104,7 +103,7 @@ _JUDGE_SYSTEM_PROMPT_DEFAULT = (
     '    "model_summary": "từng model cho tín hiệu gì, kèm xác suất.",\n'
     '    "debate_winner": "real_advocate | fake_advocate | tie",\n'
     '    "evidence_summary": "tóm tắt bằng chứng then chốt.",\n'
-    '    "confidence_breakdown": {"phobert": 0.3, "coolant": 0.3, "evidence": 0.2, "debate": 0.2}\n'
+    '    "confidence_breakdown": {"coolant": 0.3, "evidence": 0.3, "debate": 0.4}\n'
     "  }\n"
     "}"
 )
@@ -242,29 +241,14 @@ def judge_agent(state: FactCheckState) -> dict:
         debate_winner = "unscored (LLM unavailable)"
 
     # Compute model signal direction
-    ph_conf = 0.0
     co_conf = 0.0
-    ph_avail = False
     co_avail = False
     for m in model_results:
-        if m.get("model") == "phobert_vifactcheck" and m.get("available"):
-            ph_conf = m.get("confidence", 0.0)
-            ph_avail = True
-        elif m.get("model") == "coolant" and m.get("available"):
+        if m.get("model") == "coolant" and m.get("available"):
             co_conf = m.get("confidence", 0.0)
             co_avail = True
 
-    model_signal = 0.0
-    if ph_avail:
-        ph_label = str(
-            model_detail.get("phobert_vifactcheck", {}).get("label", "")
-        ).upper()
-        if ph_label in REAL_MODEL_LABELS:
-            model_signal += ph_conf
-        elif ph_label in FAKE_MODEL_LABELS:
-            model_signal -= ph_conf
-    # PhoBERT is only a weak reference (low weight below). COOLANT gets its own
-    # signed signal: +1 = image fully consistent with the claim, -1 = clear
+    # COOLANT gets its own signed signal: +1 = image fully consistent with the claim, -1 = clear
     # mismatch. It measures consistency, so it is weighted below evidence.
     coolant_signal = 0.0
     if co_avail:
@@ -274,7 +258,6 @@ def judge_agent(state: FactCheckState) -> dict:
             co_label = str(model_detail.get("coolant", {}).get("label", "")).upper()
             p_real = 1.0 if co_label in REAL_MODEL_LABELS else 0.0
         coolant_signal = 2.0 * float(p_real) - 1.0
-    model_signal = max(-1.0, min(1.0, model_signal))
 
     # Debate signal
     debate_direction = 0.0
@@ -302,7 +285,6 @@ def judge_agent(state: FactCheckState) -> dict:
             )
             debate_conf = min(1.0, max(debate_conf, 0.4 + gap))
 
-    _jw_ph = float(os.getenv("FACTCHECK_JUDGE_PHOBERT_WEIGHT", "0.05"))
     _jw_co = float(os.getenv("FACTCHECK_JUDGE_COOLANT_WEIGHT", "0.30"))
     _jw_ev = float(os.getenv("FACTCHECK_JUDGE_EVIDENCE_WEIGHT", "0.15"))
     _jw_db = float(os.getenv("FACTCHECK_JUDGE_DEBATE_WEIGHT", "0.50"))
@@ -310,13 +292,12 @@ def judge_agent(state: FactCheckState) -> dict:
     # (expert_agent enforces it), so debate/models/evidence truly count.
     n_ev = len(evidence_real) + len(evidence_fake)
     evidence_signal = (len(evidence_real) - len(evidence_fake)) / n_ev if n_ev else 0.0
-    w_ph = _jw_ph if ph_avail else 0.0
     w_co = _jw_co if co_avail else 0.0
     w_ev = _jw_ev if n_ev else 0.0
     w_db = _jw_db if debate_direction != 0.0 else 0.0
-    denom = w_ph + w_co + w_ev + w_db
+    denom = w_co + w_ev + w_db
     fused_score = (
-        (w_ph * model_signal + w_co * coolant_signal + w_ev * evidence_signal + w_db * debate_direction * min(1.0, debate_conf / 0.7))
+        (w_co * coolant_signal + w_ev * evidence_signal + w_db * debate_direction * min(1.0, debate_conf / 0.7))
         / denom
         if denom
         else 0.0
@@ -331,22 +312,15 @@ def judge_agent(state: FactCheckState) -> dict:
         "fused_verdict": fused_verdict,
         "evidence_signal": round(evidence_signal, 4),
         "coolant_signal": round(coolant_signal, 4),
-        "phobert": _jw_ph if ph_avail else 0.0,
         "coolant": _jw_co if co_avail else 0.0,
         "evidence": _jw_ev,
         "debate": _jw_db,
-        "phobert_conf": ph_conf,
         "coolant_conf": co_conf,
         "debate_conf": debate_conf,
         "debate_direction": debate_direction,
         "argument_scores": turn_scores,
         "debate_winner": debate_winner,
-        "model_signal": model_signal,
         "judge_fallback": llm_failed,
-        "phobert_label": model_detail.get("phobert_vifactcheck", {}).get("label"),
-        "phobert_probabilities": model_detail.get("phobert_vifactcheck", {}).get(
-            "probabilities"
-        ),
         "coolant_similarity": model_detail.get("coolant", {}).get("similarity_score"),
         "coolant_label": model_detail.get("coolant", {}).get("label"),
         "coolant_probabilities": model_detail.get("coolant", {}).get("probabilities"),
@@ -362,7 +336,7 @@ def judge_agent(state: FactCheckState) -> dict:
             (
                 "assistant",
                 (
-                    f"[Judge] LLM không dùng được ({llm_failed}) — tự kết luận từ COOLANT + bằng chứng + PhoBERT: "
+                    f"[Judge] LLM không dùng được ({llm_failed}) — tự kết luận từ COOLANT + bằng chứng: "
                     f"{fused_verdict} (điểm {fused_score:+.2f})"
                     if llm_failed
                     else f"[Judge] {len(turn_scores)} turns scored, winner={debate_winner}"

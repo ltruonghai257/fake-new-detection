@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<!-- saved from url=(0022)http://localhost:5173/ -->
+<html lang="vi"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <script type="module">import { injectIntoGlobalHook } from "/@react-refresh";
+injectIntoGlobalHook(window);
+window.$RefreshReg$ = () => {};
+window.$RefreshSig$ = () => (type) => type;</script>
+
+    <script type="module" src="./Kiểm tra tin giả_files/client"></script>
+
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiểm tra tin giả</title>
+  <style type="text/css" data-vite-dev-id="/Users/haila/My File/projects/fake-new-detection/demo_app/frontend/src/index.css">*, ::before, ::after {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
+}
+
+::backdrop {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
+}/*
+! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com
+*//*
+1. Prevent padding and border from affecting element width. (https://github.com/mozdevs/cssremedy/issues/4)
+2. Allow adding a border to an element by just adding a border-width. (https://github.com/tailwindcss/tailwindcss/pull/116)
+*/
+
+*,
+::before,
+::after {
+  box-sizing: border-box; /* 1 */
+  border-width: 0; /* 2 */
+  border-style: solid; /* 2 */
+  border-color: #e5e7eb; /* 2 */
+}
+
+::before,
+::after {
+  --tw-content: '';
+}
+
+/*
+1. Use a consistent sensible line-height in all browsers.
+2. Prevent adjustments of font size after orientation changes in iOS.
+3. Use a more readable tab size.
+4. Use the user's configured `sans` font-family by default.
+5. Use the user's configured `sans` font-feature-settings by default.
+6. Use the user's configured `sans` font-variation-settings by default.
+7. Disable tap highlights on iOS
+*/
+
+html,
+:host {
+  line-height: 1.5; /* 1 */
+  -webkit-text-size-adjust: 100%; /* 2 */
+  -moz-tab-size: 4; /* 3 */
+  -o-tab-size: 4;
+     tab-size: 4; /* 3 */
+  font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"; /* 4 */
+  font-feature-settings: normal; /* 5 */
+  font-variation-settings: normal; /* 6 */
+  -webkit-tap-highlight-color: transparent; /* 7 */
+}
+
+/*
+1. Remove the margin in all browsers.
+2. Inherit line-height from `html` so users can set them as a class directly on the `html` element.
+*/
+
+body {
+  margin: 0; /* 1 */
+  line-height: inherit; /* 2 */
+}
+
+/*
+1. Add the correct height in Firefox.
+2. Correct the inheritance of border color in Firefox. (https://bugzilla.mozilla.org/show_bug.cgi?id=190655)
+3. Ensure horizontal rules are visible by default.
+*/
+
+hr {
+  height: 0; /* 1 */
+  color: inherit; /* 2 */
+  border-top-width: 1px; /* 3 */
+}
+
+/*
+Add the correct text decoration in Chrome, Edge, and Safari.
+*/
+
+abbr:where([title]) {
+  -webkit-text-decoration: underline dotted;
+          text-decoration: underline dotted;
+}
+
+/*
+Remove the default font size and weight for headings.
+*/
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/*
+Reset links to optimize for opt-in styling instead of opt-out.
+*/
+
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+/*
+Add the correct font weight in Edge and Safari.
+*/
+
+b,
+strong {
+  font-weight: bolder;
+}
+
+/*
+1. Use the user's configured `mono` font-family by default.
+2. Use the user's configured `mono` font-feature-settings by default.
+3. Use the user's configured `mono` font-variation-settings by default.
+4. Correct the odd `em` font sizing in all browsers.
+*/
+
+code,
+kbd,
+samp,
+pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; /* 1 */
+  font-feature-settings: normal; /* 2 */
+  font-variation-settings: normal; /* 3 */
+  font-size: 1em; /* 4 */
+}
+
+/*
+Add the correct font size in all browsers.
+*/
+
+small {
+  font-size: 80%;
+}
+
+/*
+Prevent `sub` and `sup` elements from affecting the line height in all browsers.
+*/
+
+sub,
+sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+sub {
+  bottom: -0.25em;
+}
+
+sup {
+  top: -0.5em;
+}
+
+/*
+1. Remove text indentation from table contents in Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=999088, https://bugs.webkit.org/show_bug.cgi?id=201297)
+2. Correct table border color inheritance in all Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=935729, https://bugs.webkit.org/show_bug.cgi?id=195016)
+3. Remove gaps between table borders by default.
+*/
+
+table {
+  text-indent: 0; /* 1 */
+  border-color: inherit; /* 2 */
+  border-collapse: collapse; /* 3 */
+}
+
+/*
+1. Change the font styles in all browsers.
+2. Remove the margin in Firefox and Safari.
+3. Remove default padding in all browsers.
+*/
+
+button,
+input,
+optgroup,
+select,
+textarea {
+  font-family: inherit; /* 1 */
+  font-feature-settings: inherit; /* 1 */
+  font-variation-settings: inherit; /* 1 */
+  font-size: 100%; /* 1 */
+  font-weight: inherit; /* 1 */
+  line-height: inherit; /* 1 */
+  letter-spacing: inherit; /* 1 */
+  color: inherit; /* 1 */
+  margin: 0; /* 2 */
+  padding: 0; /* 3 */
+}
+
+/*
+Remove the inheritance of text transform in Edge and Firefox.
+*/
+
+button,
+select {
+  text-transform: none;
+}
+
+/*
+1. Correct the inability to style clickable types in iOS and Safari.
+2. Remove default button styles.
+*/
+
+button,
+input:where([type='button']),
+input:where([type='reset']),
+input:where([type='submit']) {
+  -webkit-appearance: button; /* 1 */
+  background-color: transparent; /* 2 */
+  background-image: none; /* 2 */
+}
+
+/*
+Use the modern Firefox focus style for all focusable elements.
+*/
+
+:-moz-focusring {
+  outline: auto;
+}
+
+/*
+Remove the additional `:invalid` styles in Firefox. (https://github.com/mozilla/gecko-dev/blob/2f9eacd9d3d995c937b4251a5557d95d494c9be1/layout/style/res/forms.css#L728-L737)
+*/
+
+:-moz-ui-invalid {
+  box-shadow: none;
+}
+
+/*
+Add the correct vertical alignment in Chrome and Firefox.
+*/
+
+progress {
+  vertical-align: baseline;
+}
+
+/*
+Correct the cursor style of increment and decrement buttons in Safari.
+*/
+
+::-webkit-inner-spin-button,
+::-webkit-outer-spin-button {
+  height: auto;
+}
+
+/*
+1. Correct the odd appearance in Chrome and Safari.
+2. Correct the outline style in Safari.
+*/
+
+[type='search'] {
+  -webkit-appearance: textfield; /* 1 */
+  outline-offset: -2px; /* 2 */
+}
+
+/*
+Remove the inner padding in Chrome and Safari on macOS.
+*/
+
+::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+
+/*
+1. Correct the inability to style clickable types in iOS and Safari.
+2. Change font properties to `inherit` in Safari.
+*/
+
+::-webkit-file-upload-button {
+  -webkit-appearance: button; /* 1 */
+  font: inherit; /* 2 */
+}
+
+/*
+Add the correct display in Chrome and Safari.
+*/
+
+summary {
+  display: list-item;
+}
+
+/*
+Removes the default spacing and border for appropriate elements.
+*/
+
+blockquote,
+dl,
+dd,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+hr,
+figure,
+p,
+pre {
+  margin: 0;
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+ol,
+ul,
+menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/*
+Reset default styling for dialogs.
+*/
+dialog {
+  padding: 0;
+}
+
+/*
+Prevent resizing textareas horizontally by default.
+*/
+
+textarea {
+  resize: vertical;
+}
+
+/*
+1. Reset the default placeholder opacity in Firefox. (https://github.com/tailwindlabs/tailwindcss/issues/3300)
+2. Set the default placeholder color to the user's configured gray 400 color.
+*/
+
+input::-moz-placeholder, textarea::-moz-placeholder {
+  opacity: 1; /* 1 */
+  color: #9ca3af; /* 2 */
+}
+
+input::placeholder,
+textarea::placeholder {
+  opacity: 1; /* 1 */
+  color: #9ca3af; /* 2 */
+}
+
+/*
+Set the default cursor for buttons.
+*/
+
+button,
+[role="button"] {
+  cursor: pointer;
+}
+
+/*
+Make sure disabled buttons don't get the pointer cursor.
+*/
+:disabled {
+  cursor: default;
+}
+
+/*
+1. Make replaced elements `display: block` by default. (https://github.com/mozdevs/cssremedy/issues/14)
+2. Add `vertical-align: middle` to align replaced elements more sensibly by default. (https://github.com/jensimmons/cssremedy/issues/14#issuecomment-634934210)
+   This can trigger a poorly considered lint error in some tools but is included by design.
+*/
+
+img,
+svg,
+video,
+canvas,
+audio,
+iframe,
+embed,
+object {
+  display: block; /* 1 */
+  vertical-align: middle; /* 2 */
+}
+
+/*
+Constrain images and videos to the parent width and preserve their intrinsic aspect ratio. (https://github.com/mozdevs/cssremedy/issues/14)
+*/
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Make elements with the HTML hidden attribute stay hidden by default */
+[hidden]:where(:not([hidden="until-found"])) {
+  display: none;
+}
+.absolute {
+  position: absolute;
+}
+.relative {
+  position: relative;
+}
+.-top-1 {
+  top: -0.25rem;
+}
+.top-0 {
+  top: 0px;
+}
+.mx-auto {
+  margin-left: auto;
+  margin-right: auto;
+}
+.mb-1 {
+  margin-bottom: 0.25rem;
+}
+.mb-2 {
+  margin-bottom: 0.5rem;
+}
+.mb-3 {
+  margin-bottom: 0.75rem;
+}
+.mb-4 {
+  margin-bottom: 1rem;
+}
+.mb-6 {
+  margin-bottom: 1.5rem;
+}
+.ml-auto {
+  margin-left: auto;
+}
+.mt-0\.5 {
+  margin-top: 0.125rem;
+}
+.mt-1 {
+  margin-top: 0.25rem;
+}
+.mt-2 {
+  margin-top: 0.5rem;
+}
+.mt-3 {
+  margin-top: 0.75rem;
+}
+.mt-4 {
+  margin-top: 1rem;
+}
+.line-clamp-2 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.line-clamp-3 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+.block {
+  display: block;
+}
+.flex {
+  display: flex;
+}
+.h-10 {
+  height: 2.5rem;
+}
+.h-2 {
+  height: 0.5rem;
+}
+.h-3 {
+  height: 0.75rem;
+}
+.h-4 {
+  height: 1rem;
+}
+.h-6 {
+  height: 1.5rem;
+}
+.max-h-48 {
+  max-height: 12rem;
+}
+.min-h-screen {
+  min-height: 100vh;
+}
+.w-10 {
+  width: 2.5rem;
+}
+.w-12 {
+  width: 3rem;
+}
+.w-20 {
+  width: 5rem;
+}
+.w-24 {
+  width: 6rem;
+}
+.w-4 {
+  width: 1rem;
+}
+.w-full {
+  width: 100%;
+}
+.w-0\.5 {
+  width: 0.125rem;
+}
+.w-14 {
+  width: 3.5rem;
+}
+.w-2 {
+  width: 0.5rem;
+}
+.min-w-\[140px\] {
+  min-width: 140px;
+}
+.max-w-4xl {
+  max-width: 56rem;
+}
+.max-w-\[75\%\] {
+  max-width: 75%;
+}
+.flex-1 {
+  flex: 1 1 0%;
+}
+.shrink-0 {
+  flex-shrink: 0;
+}
+@keyframes pulse {
+
+  50% {
+    opacity: .5;
+  }
+}
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+.cursor-pointer {
+  cursor: pointer;
+}
+.select-none {
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
+}
+.resize-none {
+  resize: none;
+}
+.list-inside {
+  list-style-position: inside;
+}
+.list-disc {
+  list-style-type: disc;
+}
+.flex-col {
+  flex-direction: column;
+}
+.flex-wrap {
+  flex-wrap: wrap;
+}
+.items-start {
+  align-items: flex-start;
+}
+.items-center {
+  align-items: center;
+}
+.justify-start {
+  justify-content: flex-start;
+}
+.justify-end {
+  justify-content: flex-end;
+}
+.justify-center {
+  justify-content: center;
+}
+.justify-between {
+  justify-content: space-between;
+}
+.gap-1 {
+  gap: 0.25rem;
+}
+.gap-2 {
+  gap: 0.5rem;
+}
+.gap-3 {
+  gap: 0.75rem;
+}
+.gap-4 {
+  gap: 1rem;
+}
+.gap-6 {
+  gap: 1.5rem;
+}
+.space-y-1 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(0.25rem * var(--tw-space-y-reverse));
+}
+.space-y-2 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(0.5rem * var(--tw-space-y-reverse));
+}
+.space-y-3 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(0.75rem * var(--tw-space-y-reverse));
+}
+.space-y-4 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(1rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(1rem * var(--tw-space-y-reverse));
+}
+.overflow-hidden {
+  overflow: hidden;
+}
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.whitespace-nowrap {
+  white-space: nowrap;
+}
+.whitespace-pre-wrap {
+  white-space: pre-wrap;
+}
+.rounded {
+  border-radius: 0.25rem;
+}
+.rounded-full {
+  border-radius: 9999px;
+}
+.rounded-lg {
+  border-radius: 0.5rem;
+}
+.rounded-xl {
+  border-radius: 0.75rem;
+}
+.border {
+  border-width: 1px;
+}
+.border-l-4 {
+  border-left-width: 4px;
+}
+.border-r-4 {
+  border-right-width: 4px;
+}
+.border-t {
+  border-top-width: 1px;
+}
+.border-amber-200 {
+  --tw-border-opacity: 1;
+  border-color: rgb(253 230 138 / var(--tw-border-opacity, 1));
+}
+.border-blue-500 {
+  --tw-border-opacity: 1;
+  border-color: rgb(59 130 246 / var(--tw-border-opacity, 1));
+}
+.border-gray-200 {
+  --tw-border-opacity: 1;
+  border-color: rgb(229 231 235 / var(--tw-border-opacity, 1));
+}
+.border-gray-300 {
+  --tw-border-opacity: 1;
+  border-color: rgb(209 213 219 / var(--tw-border-opacity, 1));
+}
+.border-green-300 {
+  --tw-border-opacity: 1;
+  border-color: rgb(134 239 172 / var(--tw-border-opacity, 1));
+}
+.border-orange-500 {
+  --tw-border-opacity: 1;
+  border-color: rgb(249 115 22 / var(--tw-border-opacity, 1));
+}
+.border-purple-200 {
+  --tw-border-opacity: 1;
+  border-color: rgb(233 213 255 / var(--tw-border-opacity, 1));
+}
+.border-red-300 {
+  --tw-border-opacity: 1;
+  border-color: rgb(252 165 165 / var(--tw-border-opacity, 1));
+}
+.border-teal-200 {
+  --tw-border-opacity: 1;
+  border-color: rgb(153 246 228 / var(--tw-border-opacity, 1));
+}
+.bg-amber-100 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(254 243 199 / var(--tw-bg-opacity, 1));
+}
+.bg-amber-400 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(251 191 36 / var(--tw-bg-opacity, 1));
+}
+.bg-amber-50 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(255 251 235 / var(--tw-bg-opacity, 1));
+}
+.bg-amber-500 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(245 158 11 / var(--tw-bg-opacity, 1));
+}
+.bg-blue-100 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(219 234 254 / var(--tw-bg-opacity, 1));
+}
+.bg-blue-400 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(96 165 250 / var(--tw-bg-opacity, 1));
+}
+.bg-blue-50 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(239 246 255 / var(--tw-bg-opacity, 1));
+}
+.bg-blue-600 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(37 99 235 / var(--tw-bg-opacity, 1));
+}
+.bg-gray-100 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(243 244 246 / var(--tw-bg-opacity, 1));
+}
+.bg-gray-200 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(229 231 235 / var(--tw-bg-opacity, 1));
+}
+.bg-gray-50 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(249 250 251 / var(--tw-bg-opacity, 1));
+}
+.bg-green-100 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(220 252 231 / var(--tw-bg-opacity, 1));
+}
+.bg-green-50 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(240 253 244 / var(--tw-bg-opacity, 1));
+}
+.bg-green-500 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(34 197 94 / var(--tw-bg-opacity, 1));
+}
+.bg-orange-100 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(255 237 213 / var(--tw-bg-opacity, 1));
+}
+.bg-orange-50 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(255 247 237 / var(--tw-bg-opacity, 1));
+}
+.bg-purple-100 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(243 232 255 / var(--tw-bg-opacity, 1));
+}
+.bg-purple-400 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(192 132 252 / var(--tw-bg-opacity, 1));
+}
+.bg-purple-50 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(250 245 255 / var(--tw-bg-opacity, 1));
+}
+.bg-purple-500 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(168 85 247 / var(--tw-bg-opacity, 1));
+}
+.bg-red-100 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(254 226 226 / var(--tw-bg-opacity, 1));
+}
+.bg-red-50 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(254 242 242 / var(--tw-bg-opacity, 1));
+}
+.bg-red-500 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(239 68 68 / var(--tw-bg-opacity, 1));
+}
+.bg-red-600 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(220 38 38 / var(--tw-bg-opacity, 1));
+}
+.bg-teal-100 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(204 251 241 / var(--tw-bg-opacity, 1));
+}
+.bg-teal-400 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(45 212 191 / var(--tw-bg-opacity, 1));
+}
+.bg-teal-50 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(240 253 250 / var(--tw-bg-opacity, 1));
+}
+.bg-teal-500 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(20 184 166 / var(--tw-bg-opacity, 1));
+}
+.bg-white {
+  --tw-bg-opacity: 1;
+  background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
+}
+.bg-yellow-100 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(254 249 195 / var(--tw-bg-opacity, 1));
+}
+.bg-yellow-400 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(250 204 21 / var(--tw-bg-opacity, 1));
+}
+.bg-gray-700 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(55 65 81 / var(--tw-bg-opacity, 1));
+}
+.bg-teal-600 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(13 148 136 / var(--tw-bg-opacity, 1));
+}
+.bg-teal-700 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(15 118 110 / var(--tw-bg-opacity, 1));
+}
+.bg-gradient-to-r {
+  background-image: linear-gradient(to right, var(--tw-gradient-stops));
+}
+.from-red-300 {
+  --tw-gradient-from: #fca5a5 var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(252 165 165 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+.via-gray-200 {
+  --tw-gradient-to: rgb(229 231 235 / 0)  var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), #e5e7eb var(--tw-gradient-via-position), var(--tw-gradient-to);
+}
+.to-green-300 {
+  --tw-gradient-to: #86efac var(--tw-gradient-to-position);
+}
+.object-contain {
+  -o-object-fit: contain;
+     object-fit: contain;
+}
+.p-3 {
+  padding: 0.75rem;
+}
+.p-4 {
+  padding: 1rem;
+}
+.p-6 {
+  padding: 1.5rem;
+}
+.px-1 {
+  padding-left: 0.25rem;
+  padding-right: 0.25rem;
+}
+.px-2 {
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+}
+.px-3 {
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+}
+.px-4 {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+.px-6 {
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+.py-0\.5 {
+  padding-top: 0.125rem;
+  padding-bottom: 0.125rem;
+}
+.py-1 {
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+}
+.py-2 {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+.py-3 {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+.py-4 {
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+.pt-1 {
+  padding-top: 0.25rem;
+}
+.pt-2 {
+  padding-top: 0.5rem;
+}
+.text-center {
+  text-align: center;
+}
+.text-right {
+  text-align: right;
+}
+.font-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+.text-3xl {
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+}
+.text-4xl {
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+}
+.text-\[10px\] {
+  font-size: 10px;
+}
+.text-\[11px\] {
+  font-size: 11px;
+}
+.text-base {
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+.text-lg {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}
+.text-sm {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+.text-xs {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+.font-bold {
+  font-weight: 700;
+}
+.font-medium {
+  font-weight: 500;
+}
+.font-normal {
+  font-weight: 400;
+}
+.font-semibold {
+  font-weight: 600;
+}
+.uppercase {
+  text-transform: uppercase;
+}
+.italic {
+  font-style: italic;
+}
+.leading-tight {
+  line-height: 1.25;
+}
+.tracking-wide {
+  letter-spacing: 0.025em;
+}
+.text-amber-600 {
+  --tw-text-opacity: 1;
+  color: rgb(217 119 6 / var(--tw-text-opacity, 1));
+}
+.text-amber-700 {
+  --tw-text-opacity: 1;
+  color: rgb(180 83 9 / var(--tw-text-opacity, 1));
+}
+.text-amber-800 {
+  --tw-text-opacity: 1;
+  color: rgb(146 64 14 / var(--tw-text-opacity, 1));
+}
+.text-blue-600 {
+  --tw-text-opacity: 1;
+  color: rgb(37 99 235 / var(--tw-text-opacity, 1));
+}
+.text-blue-700 {
+  --tw-text-opacity: 1;
+  color: rgb(29 78 216 / var(--tw-text-opacity, 1));
+}
+.text-gray-300 {
+  --tw-text-opacity: 1;
+  color: rgb(209 213 219 / var(--tw-text-opacity, 1));
+}
+.text-gray-400 {
+  --tw-text-opacity: 1;
+  color: rgb(156 163 175 / var(--tw-text-opacity, 1));
+}
+.text-gray-500 {
+  --tw-text-opacity: 1;
+  color: rgb(107 114 128 / var(--tw-text-opacity, 1));
+}
+.text-gray-600 {
+  --tw-text-opacity: 1;
+  color: rgb(75 85 99 / var(--tw-text-opacity, 1));
+}
+.text-gray-700 {
+  --tw-text-opacity: 1;
+  color: rgb(55 65 81 / var(--tw-text-opacity, 1));
+}
+.text-gray-800 {
+  --tw-text-opacity: 1;
+  color: rgb(31 41 55 / var(--tw-text-opacity, 1));
+}
+.text-gray-900 {
+  --tw-text-opacity: 1;
+  color: rgb(17 24 39 / var(--tw-text-opacity, 1));
+}
+.text-green-600 {
+  --tw-text-opacity: 1;
+  color: rgb(22 163 74 / var(--tw-text-opacity, 1));
+}
+.text-green-700 {
+  --tw-text-opacity: 1;
+  color: rgb(21 128 61 / var(--tw-text-opacity, 1));
+}
+.text-green-800 {
+  --tw-text-opacity: 1;
+  color: rgb(22 101 52 / var(--tw-text-opacity, 1));
+}
+.text-orange-600 {
+  --tw-text-opacity: 1;
+  color: rgb(234 88 12 / var(--tw-text-opacity, 1));
+}
+.text-orange-700 {
+  --tw-text-opacity: 1;
+  color: rgb(194 65 12 / var(--tw-text-opacity, 1));
+}
+.text-purple-100 {
+  --tw-text-opacity: 1;
+  color: rgb(243 232 255 / var(--tw-text-opacity, 1));
+}
+.text-purple-700 {
+  --tw-text-opacity: 1;
+  color: rgb(126 34 206 / var(--tw-text-opacity, 1));
+}
+.text-purple-800 {
+  --tw-text-opacity: 1;
+  color: rgb(107 33 168 / var(--tw-text-opacity, 1));
+}
+.text-red-600 {
+  --tw-text-opacity: 1;
+  color: rgb(220 38 38 / var(--tw-text-opacity, 1));
+}
+.text-red-700 {
+  --tw-text-opacity: 1;
+  color: rgb(185 28 28 / var(--tw-text-opacity, 1));
+}
+.text-red-800 {
+  --tw-text-opacity: 1;
+  color: rgb(153 27 27 / var(--tw-text-opacity, 1));
+}
+.text-teal-100 {
+  --tw-text-opacity: 1;
+  color: rgb(204 251 241 / var(--tw-text-opacity, 1));
+}
+.text-teal-700 {
+  --tw-text-opacity: 1;
+  color: rgb(15 118 110 / var(--tw-text-opacity, 1));
+}
+.text-teal-800 {
+  --tw-text-opacity: 1;
+  color: rgb(17 94 89 / var(--tw-text-opacity, 1));
+}
+.text-white {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+}
+.text-yellow-600 {
+  --tw-text-opacity: 1;
+  color: rgb(202 138 4 / var(--tw-text-opacity, 1));
+}
+.text-yellow-700 {
+  --tw-text-opacity: 1;
+  color: rgb(161 98 7 / var(--tw-text-opacity, 1));
+}
+.accent-amber-500 {
+  accent-color: #f59e0b;
+}
+.accent-purple-500 {
+  accent-color: #a855f7;
+}
+.accent-teal-500 {
+  accent-color: #14b8a6;
+}
+.shadow {
+  --tw-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --tw-shadow-colored: 0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.ring-2 {
+  --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+  --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+  box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
+}
+.ring-amber-600 {
+  --tw-ring-opacity: 1;
+  --tw-ring-color: rgb(217 119 6 / var(--tw-ring-opacity, 1));
+}
+.ring-blue-300 {
+  --tw-ring-opacity: 1;
+  --tw-ring-color: rgb(147 197 253 / var(--tw-ring-opacity, 1));
+}
+.ring-purple-600 {
+  --tw-ring-opacity: 1;
+  --tw-ring-color: rgb(147 51 234 / var(--tw-ring-opacity, 1));
+}
+.ring-teal-600 {
+  --tw-ring-opacity: 1;
+  --tw-ring-color: rgb(13 148 136 / var(--tw-ring-opacity, 1));
+}
+.ring-offset-1 {
+  --tw-ring-offset-width: 1px;
+}
+.transition-all {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+.transition-colors {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+.transition-opacity {
+  transition-property: opacity;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+.first\:rounded-l-lg:first-child {
+  border-top-left-radius: 0.5rem;
+  border-bottom-left-radius: 0.5rem;
+}
+.last\:rounded-r-lg:last-child {
+  border-top-right-radius: 0.5rem;
+  border-bottom-right-radius: 0.5rem;
+}
+.hover\:bg-blue-700:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(29 78 216 / var(--tw-bg-opacity, 1));
+}
+.hover\:bg-gray-100:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(243 244 246 / var(--tw-bg-opacity, 1));
+}
+.hover\:bg-gray-200:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(229 231 235 / var(--tw-bg-opacity, 1));
+}
+.hover\:bg-red-700:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(185 28 28 / var(--tw-bg-opacity, 1));
+}
+.hover\:underline:hover {
+  text-decoration-line: underline;
+}
+.focus\:outline-none:focus {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+.focus\:ring-2:focus {
+  --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+  --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+  box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
+}
+.focus\:ring-blue-500:focus {
+  --tw-ring-opacity: 1;
+  --tw-ring-color: rgb(59 130 246 / var(--tw-ring-opacity, 1));
+}
+.disabled\:bg-blue-300:disabled {
+  --tw-bg-opacity: 1;
+  background-color: rgb(147 197 253 / var(--tw-bg-opacity, 1));
+}
+</style></head>
+  <body>
+    <div id="root"><div class="min-h-screen bg-gray-50 p-6 max-w-4xl mx-auto"><h1 class="text-3xl font-bold text-gray-900 mb-6">Kiểm tra tin giả</h1><div class="bg-white rounded-xl shadow p-6 mb-6"><label class="block text-sm font-medium text-gray-700 mb-1">Nhập câu cần kiểm tra</label><textarea class="w-full border border-gray-300 rounded-lg p-3 mb-4 resize-none focus:outline-none focus:ring-2 focus:ring-blue-500" rows="3" placeholder="Ví dụ: Vắc-xin COVID-19 gây ra bệnh tự kỷ...">Nửa đêm đột kích vườn chuối, phát hiện nhóm người đang làm chuyện mờ ám
+</textarea><label class="block text-sm font-medium text-gray-700 mb-1">URL hình ảnh (tùy chọn)</label><input type="url" class="w-full border border-gray-300 rounded-lg p-3 mb-4 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="https://..." value="https://cdn.tienphong.vn/images/rNOit_WfDDNr0Rp4J-0AsxFvn3T-72pgbwNrCASy6J0KDqGKh5Aem_UW72s3jbwxwArUlLYnPUM_O1sFnJWN3qF7Y_fxtwn-RviPqq1nq6TFirtyIdc5zVz10mtg7xc8GKVsdhPsP5w1lpPYKMEABQ_hAExUXIWzykHDiiY8S5jwyn6pVgTxgBtZCEJ-fwD-/1793201343724-2315053569456232928-g5524456080963682154-84c98a97809bc2e6705fcf1eb5785fe5.jpg.avif"><label class="block text-sm font-medium text-gray-700 mb-1">Hoặc chọn tệp hình ảnh</label><input type="file" accept="image/*" class="w-full border border-gray-300 rounded-lg p-3 mb-4"><div class="mb-4"><div class="text-sm font-medium text-gray-700 mb-1">Xem trước hình ảnh</div><img src="./Kiểm tra tin giả_files/1793201343724-2315053569456232928-g5524456080963682154-84c98a97809bc2e6705fcf1eb5785fe5.avif" alt="Preview" class="max-h-48 rounded-lg border border-gray-200 object-contain"></div><div class="flex items-center gap-6 mb-4"><span class="text-sm font-medium text-gray-600">Mô hình:</span><label class="flex items-center gap-2 cursor-pointer select-none"><input type="checkbox" class="w-4 h-4 accent-purple-500" checked=""><span class="text-sm text-gray-700">PhoBERT</span></label><label class="flex items-center gap-2 cursor-pointer select-none"><input type="checkbox" class="w-4 h-4 accent-teal-500" checked=""><span class="text-sm text-gray-700">COOLANT</span></label><span class="text-gray-300">|</span><label class="flex items-center gap-2 cursor-pointer select-none"><input type="checkbox" class="w-4 h-4 accent-amber-500" checked=""><span class="text-sm text-gray-700">Bằng chứng</span></label></div><button class="bg-blue-600 hover:bg-blue-700 disabled:bg-blue-300 text-white font-semibold px-6 py-2 rounded-lg transition-colors">Kiểm tra</button></div><div class="mb-6"><div class="flex items-center gap-1 flex-wrap"><div class="flex items-center gap-1"><span class="px-3 py-1 rounded-full text-sm font-medium transition-colors bg-green-100 text-green-700">✓ Tìm bằng chứng</span><span class="text-gray-400 text-xs">→</span></div><div class="flex items-center gap-1"><span class="px-3 py-1 rounded-full text-sm font-medium transition-colors bg-green-100 text-green-700">✓ Xếp hạng bằng chứng</span><span class="text-gray-400 text-xs">→</span></div><div class="flex items-center gap-1"><span class="px-3 py-1 rounded-full text-sm font-medium transition-colors bg-green-100 text-green-700">✓ Kiểm định mô hình</span><span class="text-gray-400 text-xs">→</span></div><div class="flex items-center gap-1"><span class="px-3 py-1 rounded-full text-sm font-medium transition-colors bg-green-100 text-green-700">✓ Tranh luận</span><span class="text-gray-400 text-xs">→</span></div><div class="flex items-center gap-1"><span class="px-3 py-1 rounded-full text-sm font-medium transition-colors bg-blue-600 text-white ring-2 ring-blue-300">Phán quyết</span></div></div></div><div class="bg-white rounded-xl shadow p-4 mb-6"><div class="text-sm font-medium text-gray-700 mb-2">Nhật ký xử lý</div><ul class="space-y-1 text-sm text-gray-600 font-mono"><li class="flex gap-2"><span class="text-gray-400 shrink-0">[evidence_retrieval]</span><span>Tìm thấy: 12 nguồn ủng hộ (10 tin cậy).</span></li><li class="flex gap-2"><span class="text-gray-400 shrink-0">[evidence_retrieval]</span><span>Tìm thấy: 12 nguồn ủng hộ (10 tin cậy), 12 nguồn phản bác.</span></li><li class="flex gap-2"><span class="text-gray-400 shrink-0">[reranking]</span><span>Xếp hạng xong: 12 nguồn ủng hộ, 12 nguồn phản bác.</span></li><li class="flex gap-2"><span class="text-gray-400 shrink-0">[verification]</span><span>Kết quả mô hình: phobert_vifactcheck: SUPPORTED (92%) | coolant: FAKE (86%).</span></li><li class="flex gap-2"><span class="text-gray-400 shrink-0">[debate]</span><span>Tranh luận 20 lượt (đạt số vòng tối đa).</span></li><li class="flex gap-2"><span class="text-gray-400 shrink-0">[verdict]</span><span>Phán quyết: ? (0% tin cậy).</span></li></ul></div><div class="bg-white rounded-xl shadow p-4 mb-6"><div class="text-sm font-semibold text-gray-700 mb-3">Kết quả kiểm định mô hình</div><div class="flex flex-wrap gap-3"><div class="flex-1 min-w-[140px] rounded-lg border px-4 py-3 border-red-300 bg-red-50"><div class="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">phobert_vifactcheck</div><div class="text-base font-bold text-red-700">GIẢ</div><div class="text-xs text-gray-500 mt-0.5">92% tự tin</div></div><div class="flex-1 min-w-[140px] rounded-lg border px-4 py-3 border-red-300 bg-red-50"><div class="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">coolant</div><div class="text-base font-bold text-red-700">GIẢ</div><div class="text-xs text-gray-500 mt-0.5">86% tự tin</div></div></div></div><div class="mb-6"><div class="bg-white rounded-xl shadow p-4"><h2 class="text-lg font-semibold text-gray-800 mb-4">Tranh luận</h2><div class="flex justify-start mb-3"><div class="max-w-[75%] rounded-xl p-4 bg-blue-50 border-l-4 border-blue-500"><div class="flex items-center gap-2 mb-1 flex-wrap"><span class="text-xs font-semibold text-gray-500">Bảo vệ · Vòng 1</span><span class="text-xs font-bold px-2 py-0.5 rounded-full bg-green-100 text-green-700 border border-green-300">✓ THẬT</span><span class="text-xs text-gray-400">75%</span></div><p class="text-gray-800 text-sm whitespace-pre-wrap">Mặc dù COOLANT chỉ ra sự không nhất quán giữa hình ảnh và văn bản với confidence cao (85.9%), điều này chỉ phản ánh sự không tương thích giữa ảnh và caption, không phủ nhận tính xác thực của claim. COOLANT không đánh giá sự thật của nội dung mà chỉ đo mức độ liên quan giữa ảnh và text, do đó ảnh có thể bị gán nhầm hoặc không liên quan trực tiếp đến sự kiện. Ngược lại, PHOBERT_VIFACTCHECK với confidence 92.2% hỗ trợ claim là thật dựa trên phân tích văn bản. Hơn nữa, nhiều nguồn báo chí chính thống (như Tiền Phong, Báo Mới) đều đưa tin về việc công an phường Thuận Giao đột kích vườn chuối phát hiện nhóm người đánh bạc, tang vật gồm dụng cụ lắc bầu cua và tiền mặt, phù hợp với nội dung claim. Dù các nguồn này có đoạn trích trùng nhau, nhưng đây là tin tức pháp luật được đăng tải trên các trang uy tín, không phải tin giật gân hay giả mạo. Đây là bằng chứng văn bản xác thực, vượt trội hơn so với tín hiệu hình ảnh không phù hợp. Do đó, claim "Nửa đêm đột kích vườn chuối, phát hiện nhóm người đang làm chuyện mờ ám" là có thật.</p><div class="flex gap-2 mt-2 flex-wrap"><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Bằng chứng: 4</span><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Lập luận: 4</span><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Phản bác: 4</span></div></div></div><div class="flex justify-end mb-3"><div class="max-w-[75%] rounded-xl p-4 bg-orange-50 border-r-4 border-orange-500"><div class="flex items-center gap-2 mb-1 flex-wrap"><span class="text-xs font-semibold text-gray-500">Phản biện · Vòng 1</span><span class="text-xs font-bold px-2 py-0.5 rounded-full bg-red-100 text-red-700 border border-red-300">✗ GIẢ</span><span class="text-xs text-gray-400">85%</span></div><p class="text-gray-800 text-sm whitespace-pre-wrap">"COOLANT không đánh giá sự thật của nội dung mà chỉ đo mức độ liên quan giữa ảnh và text, do đó ảnh có thể bị gán nhầm hoặc không liên quan trực tiếp đến sự kiện" là luận điểm đối thủ cho rằng mâu thuẫn ảnh-text không ảnh hưởng đến tính xác thực của claim. Tuy nhiên, đây chính là điểm mâu thuẫn logic vì trong các tin giả phổ biến, việc ghép ảnh sai ngữ cảnh hoặc chỉnh sửa nhằm đánh lừa là thủ đoạn thường thấy, và COOLANT với confidence 85.9% chỉ ra sự không nhất quán rõ ràng giữa ảnh và claim, tạo nghi vấn lớn về tính xác thực. Luận điểm mới: Các nguồn báo chí chính thống dẫn lại tin từ một nguồn duy nhất, có đoạn trích trùng nhau, không có bằng chứng độc lập xác nhận sự kiện, làm giảm độ tin cậy tổng thể của claim. Hơn nữa, không có hình ảnh hay video minh chứng trực tiếp cho sự kiện đột kích vườn chuối, chỉ có ảnh không liên quan, càng củng cố nghi ngờ đây là tin giả hoặc tin bị thổi phồng.</p><div class="mt-2 text-xs text-gray-500 italic border-t border-gray-200 pt-1">Nhượng bộ: Nhận định của đối thủ về việc PHOBERT_VIFACTCHECK hỗ trợ claim là có giá trị trong phân tích văn bản, tuy nhiên không đủ để khẳng định tính xác thực khi có mâu thuẫn đa phương thức rõ ràng.</div><div class="flex gap-2 mt-2 flex-wrap"><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Bằng chứng: 4</span><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Lập luận: 4</span><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Phản bác: 4</span></div></div></div><div class="flex justify-start mb-3"><div class="max-w-[75%] rounded-xl p-4 bg-blue-50 border-l-4 border-blue-500"><div class="flex items-center gap-2 mb-1 flex-wrap"><span class="text-xs font-semibold text-gray-500">Bảo vệ · Vòng 2</span><span class="text-xs font-bold px-2 py-0.5 rounded-full bg-green-100 text-green-700 border border-green-300">✓ THẬT</span><span class="text-xs text-gray-400">88%</span></div><p class="text-gray-800 text-sm whitespace-pre-wrap">"Luận điểm mới của đối thủ cho rằng các nguồn báo chí chính thống dẫn lại tin từ một nguồn duy nhất, có đoạn trích trùng nhau, không có bằng chứng độc lập xác nhận sự kiện, làm giảm độ tin cậy tổng thể của claim" là nhận định thiếu toàn diện. Thực tế, việc nhiều trang báo uy tín như Tiền Phong, Báo Mới đều đăng tải thông tin về vụ đột kích vườn chuối với chi tiết cụ thể về thời gian, địa điểm, tang vật và số người liên quan cho thấy sự đồng thuận về mặt nội dung, dù có trùng đoạn trích, vẫn phản ánh một sự kiện có thật được xác minh từ cơ quan chức năng. Ngoài ra, việc không có hình ảnh hay video minh chứng trực tiếp không đồng nghĩa với việc tin tức là giả, bởi nhiều vụ việc pháp luật được bảo mật hình ảnh để phục vụ điều tra. Luận điểm mới: Các báo chính thống đều dựa trên thông tin từ Công an phường Thuận Giao, một nguồn tin chính thức và đáng tin cậy, cho thấy claim dựa trên cơ sở điều tra thực tế, không phải tin giả hay thổi phồng. Điều này vượt trội hơn so với chỉ dựa vào sự không tương thích giữa ảnh và văn bản mà COOLANT chỉ phản ánh, không đánh giá sự thật.</p><div class="mt-2 text-xs text-gray-500 italic border-t border-gray-200 pt-1">Nhượng bộ: Nhận định của đối thủ về việc PHOBERT_VIFACTCHECK hỗ trợ claim là có giá trị trong phân tích văn bản, tuy nhiên không đủ để khẳng định tính xác thực khi có mâu thuẫn đa phương thức rõ ràng.</div><div class="flex gap-2 mt-2 flex-wrap"><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Bằng chứng: 4</span><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Lập luận: 5</span><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Phản bác: 4</span></div></div></div><div class="flex justify-end mb-3"><div class="max-w-[75%] rounded-xl p-4 bg-orange-50 border-r-4 border-orange-500"><div class="flex items-center gap-2 mb-1 flex-wrap"><span class="text-xs font-semibold text-gray-500">Phản biện · Vòng 2</span><span class="text-xs font-bold px-2 py-0.5 rounded-full bg-red-100 text-red-700 border border-red-300">✗ GIẢ</span><span class="text-xs text-gray-400">85%</span></div><p class="text-gray-800 text-sm whitespace-pre-wrap">"Luận điểm mới của đối thủ cho rằng các báo chính thống đều dựa trên thông tin từ Công an phường Thuận Giao, một nguồn tin chính thức và đáng tin cậy" là nhận định thiếu toàn diện vì chỉ dựa vào một nguồn duy nhất không loại trừ khả năng thông tin bị thổi phồng hoặc sai lệch. Việc nhiều báo trích dẫn cùng một nguồn không tạo thành bằng chứng độc lập, mà còn làm tăng nguy cơ lan truyền tin chưa được kiểm chứng kỹ càng. Luận điểm mới: Phân tích đa phương thức của COOLANT cho thấy mức độ tương tác giữa ảnh và văn bản rất thấp (similarity 0.11) với độ mơ hồ thấp (0.49), đây là dấu hiệu điển hình của tin giả khi ảnh bị ghép sai ngữ cảnh hoặc chỉnh sửa để đánh lừa người đọc. Việc không có hình ảnh hoặc video minh chứng trực tiếp cho sự kiện càng làm tăng nghi vấn về tính xác thực của claim, bởi các vụ việc pháp luật nghiêm trọng thường có ít nhất hình ảnh hiện trường hoặc tang vật rõ ràng, không phải chỉ dựa vào lời kể một chiều từ cơ quan chức năng mà không có bằng chứng hỗ trợ. Do đó, sự không nhất quán đa phương thức và thiếu bằng chứng độc lập đủ mạnh khiến claim có nguy cơ cao là tin giả.</p><div class="mt-2 text-xs text-gray-500 italic border-t border-gray-200 pt-1">Nhượng bộ: Nhận định của đối thủ về việc PHOBERT_VIFACTCHECK hỗ trợ claim là có giá trị trong phân tích văn bản, tuy nhiên không đủ để khẳng định tính xác thực khi có mâu thuẫn đa phương thức rõ ràng.</div><div class="flex gap-2 mt-2 flex-wrap"><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Bằng chứng: 4</span><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Lập luận: 5</span><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Phản bác: 4</span></div></div></div><div class="flex justify-start mb-3"><div class="max-w-[75%] rounded-xl p-4 bg-blue-50 border-l-4 border-blue-500"><div class="flex items-center gap-2 mb-1 flex-wrap"><span class="text-xs font-semibold text-gray-500">Bảo vệ · Vòng 3</span><span class="text-xs font-bold px-2 py-0.5 rounded-full bg-green-100 text-green-700 border border-green-300">✓ THẬT</span><span class="text-xs text-gray-400">88%</span></div><p class="text-gray-800 text-sm whitespace-pre-wrap">"Việc nhiều báo trích dẫn cùng một nguồn không tạo thành bằng chứng độc lập, mà còn làm tăng nguy cơ lan truyền tin chưa được kiểm chứng kỹ càng" là luận điểm đối thủ cho rằng nguồn tin không đủ độc lập. Tuy nhiên, phản bác lại, trong lĩnh vực pháp luật, thông tin từ cơ quan công an địa phương như Công an phường Thuận Giao được xem là nguồn tin chính thức, có thẩm quyền và trách nhiệm xác minh sự kiện trước khi công bố, nên tính xác thực của thông tin được đảm bảo cao hơn so với các nguồn tin không chính thức. Ngoài ra, việc nhiều báo uy tín đăng tải cùng một nội dung không chỉ là sao chép mà còn thể hiện sự kiểm chứng chéo giữa các cơ quan báo chí. Luận điểm mới: Việc phát hiện tang vật cụ thể gồm bộ dụng cụ lắc bầu cua và số tiền 7,3 triệu đồng, cùng với việc xác định rõ số người tham gia và vai trò cảnh giới, là những chi tiết cụ thể, khó có thể bịa đặt hoặc thổi phồng mà không bị phát hiện nhanh chóng, cho thấy sự kiện có cơ sở thực tế rõ ràng và được điều tra kỹ lưỡng.</p><div class="mt-2 text-xs text-gray-500 italic border-t border-gray-200 pt-1">Nhượng bộ: Nhận định của đối thủ về việc PHOBERT_VIFACTCHECK hỗ trợ claim là có giá trị trong phân tích văn bản, tuy nhiên không đủ để khẳng định tính xác thực khi có mâu thuẫn đa phương thức rõ ràng.</div><div class="flex gap-2 mt-2 flex-wrap"><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Bằng chứng: 4</span><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Lập luận: 5</span><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Phản bác: 4</span></div></div></div><div class="flex justify-end mb-3"><div class="max-w-[75%] rounded-xl p-4 bg-orange-50 border-r-4 border-orange-500"><div class="flex items-center gap-2 mb-1 flex-wrap"><span class="text-xs font-semibold text-gray-500">Phản biện · Vòng 3</span><span class="text-xs font-bold px-2 py-0.5 rounded-full bg-red-100 text-red-700 border border-red-300">✗ GIẢ</span><span class="text-xs text-gray-400">85%</span></div><p class="text-gray-800 text-sm whitespace-pre-wrap">"Thông tin từ cơ quan công an địa phương như Công an phường Thuận Giao được xem là nguồn tin chính thức, có thẩm quyền và trách nhiệm xác minh sự kiện trước khi công bố" là ý kiến của đối thủ. Tuy nhiên, việc một nguồn chính thức công bố thông tin không loại trừ khả năng sai sót hoặc thông tin bị thổi phồng do áp lực truyền thông hoặc thiếu kiểm chứng kỹ càng, nhất là khi không có bằng chứng hình ảnh, video minh chứng trực tiếp đi kèm. Ngoài ra, các báo chí chính thống dẫn lại tin từ cùng một nguồn duy nhất mà không có sự xác nhận độc lập từ các cơ quan khác hoặc nhân chứng độc lập làm giảm tính khách quan và độ tin cậy của thông tin. Luận điểm mới: Việc không có bất kỳ hình ảnh, video, hay chứng cứ vật lý nào được công bố kèm theo trong các bài báo, trong khi sự kiện được mô tả là đột kích nửa đêm với tang vật cụ thể, là điều bất thường trong truyền thông hiện đại, cho thấy khả năng cao đây là tin giả hoặc tin bị thổi phồng nhằm tạo sự chú ý, đặc biệt khi phân tích đa phương thức COOLANT chỉ ra sự mâu thuẫn rõ ràng giữa ảnh và văn bản với confidence 85.9%, một dấu hiệu điển hình của tin giả.</p><div class="mt-2 text-xs text-gray-500 italic border-t border-gray-200 pt-1">Nhượng bộ: Đối thủ đúng khi nhấn mạnh rằng thông tin từ công an phường Thuận Giao là nguồn chính thức và có thẩm quyền, điều này làm tăng khả năng sự kiện có thật; tuy nhiên, thiếu bằng chứng độc lập và mâu thuẫn đa phương thức vẫn là vấn đề nghiêm trọng cần xem xét.</div><div class="flex gap-2 mt-2 flex-wrap"><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Bằng chứng: 4</span><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Lập luận: 5</span><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Phản bác: 4</span></div></div></div><div class="flex justify-start mb-3"><div class="max-w-[75%] rounded-xl p-4 bg-blue-50 border-l-4 border-blue-500"><div class="flex items-center gap-2 mb-1 flex-wrap"><span class="text-xs font-semibold text-gray-500">Bảo vệ · Vòng 4</span><span class="text-xs font-bold px-2 py-0.5 rounded-full bg-green-100 text-green-700 border border-green-300">✓ THẬT</span><span class="text-xs text-gray-400">88%</span></div><p class="text-gray-800 text-sm whitespace-pre-wrap">"Việc một nguồn chính thức công bố thông tin không loại trừ khả năng sai sót hoặc thông tin bị thổi phồng do áp lực truyền thông hoặc thiếu kiểm chứng kỹ càng" là luận điểm đối thủ cho rằng nguồn tin chính thức có thể không hoàn toàn chính xác. Tuy nhiên, luận điểm này thiếu cơ sở khi xét đến quy trình làm việc của các cơ quan công an địa phương, vốn có trách nhiệm pháp lý và quy trình kiểm tra nghiêm ngặt trước khi công bố thông tin, đặc biệt trong các vụ việc liên quan đến an ninh trật tự như đột kích đánh bạc. Việc công an phường Thuận Giao công bố chi tiết về thời gian, địa điểm, tang vật và số người liên quan cho thấy sự kiện đã được xác minh kỹ càng, không phải là thông tin thổi phồng hay sai lệch. Luận điểm mới: Ngoài ra, việc các báo chí uy tín đều đăng tải thông tin tương tự, dù có trùng đoạn trích, phản ánh sự đồng thuận về mặt nội dung và sự kiện, đồng thời cho thấy sự kiện có tính chất pháp lý và xã hội quan trọng, nên được bảo mật hình ảnh để tránh ảnh hưởng đến quá trình điều tra và quyền riêng tư của các bên liên quan, giải thích cho việc thiếu hình ảnh, video minh chứng trực tiếp.</p><div class="mt-2 text-xs text-gray-500 italic border-t border-gray-200 pt-1">Nhượng bộ: Đối thủ đúng khi nhấn mạnh rằng việc thiếu bằng chứng hình ảnh, video minh chứng trực tiếp là điểm cần lưu ý, tuy nhiên điều này không đủ để phủ nhận tính xác thực của claim khi có bằng chứng văn bản và nguồn tin chính thức xác nhận.</div><div class="flex gap-2 mt-2 flex-wrap"><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Bằng chứng: 4</span><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Lập luận: 5</span><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Phản bác: 4</span></div></div></div><div class="flex justify-end mb-3"><div class="max-w-[75%] rounded-xl p-4 bg-orange-50 border-r-4 border-orange-500"><div class="flex items-center gap-2 mb-1 flex-wrap"><span class="text-xs font-semibold text-gray-500">Phản biện · Vòng 4</span><span class="text-xs font-bold px-2 py-0.5 rounded-full bg-red-100 text-red-700 border border-red-300">✗ GIẢ</span><span class="text-xs text-gray-400">85%</span></div><p class="text-gray-800 text-sm whitespace-pre-wrap">"Việc công an phường Thuận Giao công bố chi tiết về thời gian, địa điểm, tang vật và số người liên quan cho thấy sự kiện đã được xác minh kỹ càng" là ý kiến của đối thủ. Tuy nhiên, việc chỉ dựa vào một nguồn duy nhất, dù là cơ quan công an địa phương, không loại trừ khả năng thông tin bị áp lực truyền thông hoặc sai lệch do mục đích tạo hiệu ứng xã hội, nhất là khi không có bằng chứng hình ảnh, video hay nhân chứng độc lập xác nhận. Ngoài ra, phân tích đa phương thức của COOLANT cho thấy mức độ tương tác giữa ảnh và văn bản rất thấp (similarity 0.11) với độ mơ hồ thấp (0.49), đây là dấu hiệu điển hình của tin giả khi ảnh bị ghép sai ngữ cảnh hoặc chỉnh sửa để đánh lừa người đọc. Luận điểm mới: Trong các vụ việc pháp luật nghiêm trọng, việc không có bất kỳ hình ảnh, video, hay chứng cứ vật lý minh chứng trực tiếp được công bố là điều bất thường, bởi các cơ quan chức năng thường công khai hoặc ít nhất có hình ảnh minh họa liên quan để tăng tính xác thực và minh bạch, nên sự vắng mặt này càng làm tăng nghi ngờ về tính xác thực của claim.</p><div class="mt-2 text-xs text-gray-500 italic border-t border-gray-200 pt-1">Nhượng bộ: Đối thủ đúng khi nhấn mạnh rằng thông tin từ công an phường Thuận Giao là nguồn chính thức và có thẩm quyền, điều này làm tăng khả năng sự kiện có thật; tuy nhiên, thiếu bằng chứng độc lập và mâu thuẫn đa phương thức vẫn là vấn đề nghiêm trọng cần xem xét.</div><div class="flex gap-2 mt-2 flex-wrap"><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Bằng chứng: 4</span><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Lập luận: 5</span><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Phản bác: 4</span></div></div></div><div class="flex justify-start mb-3"><div class="max-w-[75%] rounded-xl p-4 bg-blue-50 border-l-4 border-blue-500"><div class="flex items-center gap-2 mb-1 flex-wrap"><span class="text-xs font-semibold text-gray-500">Bảo vệ · Vòng 5</span><span class="text-xs font-bold px-2 py-0.5 rounded-full bg-green-100 text-green-700 border border-green-300">✓ THẬT</span><span class="text-xs text-gray-400">85%</span></div><p class="text-gray-800 text-sm whitespace-pre-wrap">"Việc chỉ dựa vào một nguồn duy nhất, dù là cơ quan công an địa phương, không loại trừ khả năng thông tin bị áp lực truyền thông hoặc sai lệch do mục đích tạo hiệu ứng xã hội" là luận điểm của đối thủ. Tuy nhiên, luận điểm này bỏ qua thực tế rằng công an phường Thuận Giao là cơ quan có trách nhiệm pháp lý và quy trình kiểm tra nghiêm ngặt trước khi công bố thông tin, đặc biệt trong các vụ việc liên quan đến an ninh trật tự. Việc công bố chi tiết về thời gian, địa điểm, tang vật và số người liên quan không phải là hành động mang tính hiệu ứng xã hội mà là kết quả của quá trình điều tra, xác minh. Ngoài ra, COOLANT chỉ đánh giá mức độ tương thích giữa ảnh và văn bản, không đánh giá tính xác thực của claim; do đó, sự không khớp ảnh-text không thể dùng làm bằng chứng phủ nhận sự kiện, vì ảnh có thể bị gán nhầm hoặc không liên quan trực tiếp. Luận điểm mới: Trong bối cảnh pháp luật Việt Nam hiện nay, việc công an địa phương công khai thông tin chi tiết về vụ việc đánh bạc trái phép là minh chứng cho sự minh bạch và trách nhiệm trong công tác giữ gìn an ninh trật tự, đồng thời giúp nâng cao nhận thức cộng đồng về các hành vi vi phạm pháp luật, điều này củng cố thêm tính xác thực của claim.</p><div class="mt-2 text-xs text-gray-500 italic border-t border-gray-200 pt-1">Nhượng bộ: Đối thủ đúng khi nhấn mạnh rằng việc thiếu bằng chứng hình ảnh, video minh chứng trực tiếp là điểm cần lưu ý, tuy nhiên điều này không đủ để phủ nhận tính xác thực của claim khi có bằng chứng văn bản và nguồn tin chính thức xác nhận.</div><div class="flex gap-2 mt-2 flex-wrap"><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Bằng chứng: 4</span><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Lập luận: 5</span><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Phản bác: 4</span></div></div></div><div class="flex justify-end mb-3"><div class="max-w-[75%] rounded-xl p-4 bg-orange-50 border-r-4 border-orange-500"><div class="flex items-center gap-2 mb-1 flex-wrap"><span class="text-xs font-semibold text-gray-500">Phản biện · Vòng 5</span><span class="text-xs font-bold px-2 py-0.5 rounded-full bg-red-100 text-red-700 border border-red-300">✗ GIẢ</span><span class="text-xs text-gray-400">85%</span></div><p class="text-gray-800 text-sm whitespace-pre-wrap">"COOLANT chỉ đánh giá mức độ tương thích giữa ảnh và văn bản, không đánh giá tính xác thực của claim" là luận điểm đối thủ cho rằng mâu thuẫn ảnh-text không ảnh hưởng đến tính xác thực của claim. Tuy nhiên, đây là cách hiểu phiến diện vì trong thực tế, sự không nhất quán đa phương thức giữa hình ảnh và văn bản thường là dấu hiệu cảnh báo tin giả, đặc biệt khi độ tương đồng rất thấp (similarity 0.11) và độ mơ hồ thấp (0.49) cho thấy ảnh không liên quan hoặc bị gán sai ngữ cảnh. Đối thủ không giải thích được lý do tại sao ảnh minh họa lại không phù hợp với nội dung claim, điều này làm suy yếu độ tin cậy của toàn bộ thông tin. Luận điểm mới: Ngoài ra, việc các nguồn chính thống đều dựa trên một nguồn duy nhất từ công an phường Thuận Giao mà không có sự xác nhận độc lập từ các cơ quan chức năng khác hoặc nhân chứng độc lập làm tăng nguy cơ thông tin bị thổi phồng hoặc sai lệch, đặc biệt trong bối cảnh truyền thông có thể bị chi phối bởi các yếu tố xã hội và chính trị, do đó cần thận trọng khi tiếp nhận claim này.</p><div class="mt-2 text-xs text-gray-500 italic border-t border-gray-200 pt-1">Nhượng bộ: Đối thủ đúng khi nhấn mạnh rằng công an phường Thuận Giao là cơ quan có thẩm quyền và quy trình kiểm tra nghiêm ngặt trước khi công bố thông tin, điều này làm tăng khả năng sự kiện có thật; tuy nhiên, thiếu bằng chứng độc lập và mâu thuẫn đa phương thức vẫn là vấn đề nghiêm trọng cần xem xét.</div><div class="flex gap-2 mt-2 flex-wrap"><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Bằng chứng: 4</span><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Lập luận: 5</span><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Phản bác: 4</span></div></div></div><div class="flex justify-start mb-3"><div class="max-w-[75%] rounded-xl p-4 bg-blue-50 border-l-4 border-blue-500"><div class="flex items-center gap-2 mb-1 flex-wrap"><span class="text-xs font-semibold text-gray-500">Bảo vệ · Vòng 6</span><span class="text-xs font-bold px-2 py-0.5 rounded-full bg-green-100 text-green-700 border border-green-300">✓ THẬT</span><span class="text-xs text-gray-400">88%</span></div><p class="text-gray-800 text-sm whitespace-pre-wrap">"Đối thủ cho rằng 'đối thủ không giải thích được lý do tại sao ảnh minh họa lại không phù hợp với nội dung claim, điều này làm suy yếu độ tin cậy của toàn bộ thông tin'" là trích dẫn ý kiến của đối thủ. Tuy nhiên, luận điểm này bỏ qua thực tế rằng ảnh minh họa thường được chọn không phải để chứng minh trực tiếp sự kiện mà nhằm minh họa chung hoặc thu hút sự chú ý, do đó sự không phù hợp ảnh-text không thể tự động bác bỏ tính xác thực của claim khi có bằng chứng văn bản và nguồn tin chính thức xác nhận. Ngoài ra, COOLANT chỉ đánh giá sự tương thích giữa ảnh và văn bản, không đánh giá tính xác thực của sự kiện, nên không thể dùng kết quả này làm bằng chứng phủ nhận claim. Luận điểm mới: Việc công an phường Thuận Giao công bố chi tiết về tang vật, số người liên quan và thời gian cụ thể cho thấy sự kiện đã trải qua quy trình điều tra, xác minh nghiêm ngặt, đồng thời các báo chí uy tín đăng tải thông tin này đều dựa trên nguồn tin chính thức, tạo thành mạng lưới xác nhận chéo, tăng cường độ tin cậy của claim dù thiếu hình ảnh minh chứng trực tiếp.</p><div class="mt-2 text-xs text-gray-500 italic border-t border-gray-200 pt-1">Nhượng bộ: Đối thủ đúng khi nhấn mạnh rằng sự không nhất quán giữa ảnh và văn bản là dấu hiệu cần lưu ý; tuy nhiên, điều này không đủ để phủ nhận tính xác thực của claim khi có bằng chứng văn bản và nguồn tin chính thức xác nhận.</div><div class="flex gap-2 mt-2 flex-wrap"><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Bằng chứng: 4</span><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Lập luận: 5</span><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Phản bác: 4</span></div></div></div><div class="flex justify-end mb-3"><div class="max-w-[75%] rounded-xl p-4 bg-orange-50 border-r-4 border-orange-500"><div class="flex items-center gap-2 mb-1 flex-wrap"><span class="text-xs font-semibold text-gray-500">Phản biện · Vòng 6</span><span class="text-xs font-bold px-2 py-0.5 rounded-full bg-red-100 text-red-700 border border-red-300">✗ GIẢ</span><span class="text-xs text-gray-400">85%</span></div><p class="text-gray-800 text-sm whitespace-pre-wrap">"Đối thủ cho rằng ảnh minh họa thường được chọn không phải để chứng minh trực tiếp sự kiện mà nhằm minh họa chung hoặc thu hút sự chú ý" là ý kiến của đối thủ. Tuy nhiên, luận điểm này không giải thích được tại sao trong trường hợp này, ảnh minh họa hoàn toàn không liên quan đến nội dung claim, thể hiện qua điểm tương đồng rất thấp (similarity 0.11) và độ mơ hồ thấp (0.49) theo phân tích đa phương thức của COOLANT, điều này không chỉ là minh họa chung mà còn có thể gây hiểu nhầm, làm giảm độ tin cậy của thông tin. Luận điểm mới: Ngoài ra, việc các nguồn chính thống đều dựa trên một nguồn duy nhất từ công an phường Thuận Giao mà không có sự xác nhận độc lập từ các cơ quan chức năng khác hoặc nhân chứng độc lập làm tăng nguy cơ thông tin bị thổi phồng hoặc sai lệch, đặc biệt khi không có hình ảnh, video hay chứng cứ vật lý minh chứng trực tiếp đi kèm, điều này là dấu hiệu điển hình của tin giả hoặc tin chưa được kiểm chứng kỹ càng.</p><div class="mt-2 text-xs text-gray-500 italic border-t border-gray-200 pt-1">Nhượng bộ: Đối thủ đúng khi nhấn mạnh rằng ảnh minh họa không nhất thiết phải chứng minh trực tiếp sự kiện và rằng thông tin từ công an phường Thuận Giao là nguồn chính thức có thẩm quyền, điều này làm tăng khả năng sự kiện có thật.</div><div class="flex gap-2 mt-2 flex-wrap"><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Bằng chứng: 4</span><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Lập luận: 5</span><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Phản bác: 4</span></div></div></div><div class="flex justify-start mb-3"><div class="max-w-[75%] rounded-xl p-4 bg-blue-50 border-l-4 border-blue-500"><div class="flex items-center gap-2 mb-1 flex-wrap"><span class="text-xs font-semibold text-gray-500">Bảo vệ · Vòng 7</span><span class="text-xs font-bold px-2 py-0.5 rounded-full bg-green-100 text-green-700 border border-green-300">✓ THẬT</span><span class="text-xs text-gray-400">88%</span></div><p class="text-gray-800 text-sm whitespace-pre-wrap">"Đối thủ cho rằng ảnh minh họa hoàn toàn không liên quan đến nội dung claim, thể hiện qua điểm tương đồng rất thấp (similarity 0.11) và độ mơ hồ thấp (0.49) theo phân tích đa phương thức của COOLANT, điều này không chỉ là minh họa chung mà còn có thể gây hiểu nhầm, làm giảm độ tin cậy của thông tin" là ý kiến của đối thủ. Tuy nhiên, phản bác lại, sự không liên quan của ảnh minh họa không đồng nghĩa với việc toàn bộ nội dung claim là sai sự thật; ảnh minh họa thường được chọn nhằm thu hút sự chú ý hoặc minh họa khái quát, không phải bằng chứng trực tiếp cho sự kiện. COOLANT chỉ đánh giá mức độ tương thích giữa ảnh và văn bản, không đánh giá tính xác thực của sự kiện, do đó không thể dùng kết quả này để phủ nhận claim. Luận điểm mới: Việc công an phường Thuận Giao công khai chi tiết về thời gian, địa điểm, tang vật (bộ dụng cụ lắc bầu cua, 7,3 triệu đồng) và số người liên quan (6 người đánh bạc, 2 người cảnh giới) trong báo cáo chính thức thể hiện quy trình điều tra nghiêm túc và trách nhiệm pháp lý, tăng cường độ tin cậy cho claim, đồng thời phù hợp với quy định pháp luật Việt Nam về xử lý hành vi đánh bạc trái phép, cho thấy sự kiện có cơ sở thực tế rõ ràng.</p><div class="mt-2 text-xs text-gray-500 italic border-t border-gray-200 pt-1">Nhượng bộ: Đối thủ đúng khi nhấn mạnh rằng ảnh minh họa không nhất thiết phải chứng minh trực tiếp sự kiện và rằng thông tin từ công an phường Thuận Giao là nguồn chính thức có thẩm quyền, điều này làm tăng khả năng sự kiện có thật.</div><div class="flex gap-2 mt-2 flex-wrap"><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Bằng chứng: 4</span><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Lập luận: 5</span><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Phản bác: 4</span></div></div></div><div class="flex justify-end mb-3"><div class="max-w-[75%] rounded-xl p-4 bg-orange-50 border-r-4 border-orange-500"><div class="flex items-center gap-2 mb-1 flex-wrap"><span class="text-xs font-semibold text-gray-500">Phản biện · Vòng 7</span><span class="text-xs font-bold px-2 py-0.5 rounded-full bg-red-100 text-red-700 border border-red-300">✗ GIẢ</span><span class="text-xs text-gray-400">85%</span></div><p class="text-gray-800 text-sm whitespace-pre-wrap">"Việc công an phường Thuận Giao công khai chi tiết về thời gian, địa điểm, tang vật và số người liên quan cho thấy sự kiện đã được xác minh kỹ càng" là ý kiến của đối thủ. Tuy nhiên, việc cung cấp thông tin chi tiết không đồng nghĩa với việc sự kiện hoàn toàn chính xác, bởi các cơ quan có thể bị áp lực truyền thông hoặc có động cơ tạo hiệu ứng xã hội, dẫn đến việc phóng đại hoặc sai lệch thông tin. Hơn nữa, các nguồn chính thống đều dựa trên một nguồn duy nhất, thiếu sự xác nhận độc lập từ các cơ quan chức năng khác hoặc nhân chứng độc lập, làm giảm tính khách quan và độ tin cậy của thông tin. Luận điểm mới: Phân tích đa phương thức của COOLANT với độ tương đồng text-ảnh rất thấp (0.11) và độ mơ hồ thấp (0.49) cho thấy ảnh minh họa hoàn toàn không liên quan đến nội dung claim, đây là dấu hiệu điển hình của tin giả khi ảnh bị ghép sai ngữ cảnh hoặc chỉnh sửa để đánh lừa người đọc, làm suy yếu nghiêm trọng độ tin cậy của claim dù có thông tin văn bản chi tiết.</p><div class="mt-2 text-xs text-gray-500 italic border-t border-gray-200 pt-1">Nhượng bộ: Đối thủ đúng khi nhấn mạnh rằng công an phường Thuận Giao là nguồn chính thức và có thẩm quyền, điều này làm tăng khả năng sự kiện có thật; tuy nhiên, thiếu bằng chứng độc lập và mâu thuẫn đa phương thức vẫn là vấn đề nghiêm trọng cần xem xét.</div><div class="flex gap-2 mt-2 flex-wrap"><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Bằng chứng: 4</span><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Lập luận: 5</span><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Phản bác: 4</span></div></div></div><div class="flex justify-start mb-3"><div class="max-w-[75%] rounded-xl p-4 bg-blue-50 border-l-4 border-blue-500"><div class="flex items-center gap-2 mb-1 flex-wrap"><span class="text-xs font-semibold text-gray-500">Bảo vệ · Vòng 8</span><span class="text-xs font-bold px-2 py-0.5 rounded-full bg-green-100 text-green-700 border border-green-300">✓ THẬT</span><span class="text-xs text-gray-400">88%</span></div><p class="text-gray-800 text-sm whitespace-pre-wrap">"Việc cung cấp thông tin chi tiết không đồng nghĩa với việc sự kiện hoàn toàn chính xác, bởi các cơ quan có thể bị áp lực truyền thông hoặc có động cơ tạo hiệu ứng xã hội" là luận điểm của đối thủ. Tuy nhiên, luận điểm này bỏ qua thực tế rằng công an phường Thuận Giao hoạt động trong khuôn khổ pháp luật với trách nhiệm pháp lý rõ ràng, việc công bố thông tin sai lệch có thể dẫn đến hậu quả pháp lý nghiêm trọng cho cá nhân và tổ chức liên quan, do đó áp lực truyền thông không phải là lý do hợp lý để nghi ngờ toàn bộ thông tin. Ngoài ra, việc có tang vật cụ thể như bộ dụng cụ lắc bầu cua và số tiền 7,3 triệu đồng được thu giữ là bằng chứng vật chất hỗ trợ cho nội dung claim, tăng tính xác thực của sự kiện. Luận điểm mới: Trong các vụ việc liên quan đến an ninh trật tự, việc công an địa phương công khai chi tiết tang vật và số người liên quan không chỉ thể hiện quá trình điều tra nghiêm túc mà còn giúp minh bạch thông tin, giảm thiểu nguy cơ tin giả lan truyền, đồng thời tạo cơ sở pháp lý cho các bước xử lý tiếp theo.</p><div class="mt-2 text-xs text-gray-500 italic border-t border-gray-200 pt-1">Nhượng bộ: Đối thủ đúng khi nhấn mạnh rằng việc thiếu bằng chứng hình ảnh, video minh chứng trực tiếp là điểm cần lưu ý, tuy nhiên điều này không đủ để phủ nhận tính xác thực của claim khi có bằng chứng văn bản và nguồn tin chính thức xác nhận.</div><div class="flex gap-2 mt-2 flex-wrap"><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Bằng chứng: 4</span><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Lập luận: 5</span><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Phản bác: 4</span></div></div></div><div class="flex justify-end mb-3"><div class="max-w-[75%] rounded-xl p-4 bg-orange-50 border-r-4 border-orange-500"><div class="flex items-center gap-2 mb-1 flex-wrap"><span class="text-xs font-semibold text-gray-500">Phản biện · Vòng 8</span><span class="text-xs font-bold px-2 py-0.5 rounded-full bg-red-100 text-red-700 border border-red-300">✗ GIẢ</span><span class="text-xs text-gray-400">85%</span></div><p class="text-gray-800 text-sm whitespace-pre-wrap">"Việc có tang vật cụ thể như bộ dụng cụ lắc bầu cua và số tiền 7,3 triệu đồng được thu giữ là bằng chứng vật chất hỗ trợ cho nội dung claim" là ý kiến của đối thủ. Tuy nhiên, việc chỉ dựa vào thông tin mô tả tang vật mà không có hình ảnh, video hay chứng cứ độc lập xác nhận tính xác thực của tang vật này là thiếu sót nghiêm trọng, bởi tang vật có thể bị thổi phồng hoặc giả mạo trong quá trình truyền thông. Hơn nữa, các nguồn chính thống đều trích dẫn từ một nguồn duy nhất là công an phường Thuận Giao, không có sự xác nhận độc lập từ các cơ quan chức năng khác hoặc nhân chứng, làm giảm độ tin cậy của bằng chứng vật chất này. Luận điểm mới: Trong bối cảnh tin giả thường sử dụng thủ đoạn tạo dựng bằng chứng giả mạo hoặc thổi phồng tang vật để tăng tính thuyết phục, việc thiếu bằng chứng hình ảnh, video minh chứng trực tiếp và sự không nhất quán đa phương thức giữa ảnh và văn bản (theo COOLANT với confidence 85.9%) là dấu hiệu rõ ràng cho thấy claim có khả năng là tin giả, cần được xem xét nghiêm túc.</p><div class="mt-2 text-xs text-gray-500 italic border-t border-gray-200 pt-1">Nhượng bộ: Đối thủ đúng khi nhấn mạnh rằng công an phường Thuận Giao là cơ quan có thẩm quyền và có trách nhiệm pháp lý trong việc công bố thông tin, điều này làm tăng khả năng sự kiện có thật; tuy nhiên, thiếu bằng chứng độc lập và mâu thuẫn đa phương thức vẫn là vấn đề nghiêm trọng cần xem xét.</div><div class="flex gap-2 mt-2 flex-wrap"><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Bằng chứng: 4</span><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Lập luận: 5</span><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Phản bác: 4</span></div></div></div><div class="flex justify-start mb-3"><div class="max-w-[75%] rounded-xl p-4 bg-blue-50 border-l-4 border-blue-500"><div class="flex items-center gap-2 mb-1 flex-wrap"><span class="text-xs font-semibold text-gray-500">Bảo vệ · Vòng 9</span><span class="text-xs font-bold px-2 py-0.5 rounded-full bg-green-100 text-green-700 border border-green-300">✓ THẬT</span><span class="text-xs text-gray-400">90%</span></div><p class="text-gray-800 text-sm whitespace-pre-wrap">"Đối thủ cho rằng việc chỉ dựa vào thông tin mô tả tang vật mà không có hình ảnh, video hay chứng cứ độc lập xác nhận tính xác thực của tang vật này là thiếu sót nghiêm trọng" là ý kiến của đối thủ. Tuy nhiên, luận điểm này chưa xem xét rằng trong nhiều vụ việc pháp luật, đặc biệt là các vụ đột kích, việc công bố chi tiết tang vật và số tiền thu giữ qua thông cáo báo chí chính thức của công an địa phương đã được pháp luật quy định và có giá trị pháp lý cao, không nhất thiết phải kèm theo hình ảnh hay video công khai để đảm bảo tính bảo mật và an toàn điều tra. Ngoài ra, việc công an phường Thuận Giao công khai thông tin chi tiết về thời gian, địa điểm, tang vật và số người liên quan thể hiện sự minh bạch và trách nhiệm trong công tác điều tra, tăng độ tin cậy của sự kiện. Luận điểm mới: Trong bối cảnh pháp luật Việt Nam hiện nay, các cơ quan công an địa phương có quy trình kiểm tra, xác minh nghiêm ngặt trước khi công bố thông tin, do đó việc thông tin được đăng tải trên nhiều trang báo uy tín dựa trên nguồn tin chính thức từ công an phường Thuận Giao là dấu hiệu mạnh mẽ cho thấy claim là thật, bất chấp sự không nhất quán giữa ảnh minh họa và văn bản được chỉ ra bởi COOLANT.</p><div class="mt-2 text-xs text-gray-500 italic border-t border-gray-200 pt-1">Nhượng bộ: Đối thủ đúng khi nhấn mạnh việc thiếu hình ảnh, video minh chứng trực tiếp là điểm cần lưu ý; tuy nhiên, điều này không đủ để phủ nhận tính xác thực của claim khi có bằng chứng văn bản và nguồn tin chính thức xác nhận.</div><div class="flex gap-2 mt-2 flex-wrap"><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Bằng chứng: 4</span><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Lập luận: 5</span><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Phản bác: 4</span></div></div></div><div class="flex justify-end mb-3"><div class="max-w-[75%] rounded-xl p-4 bg-orange-50 border-r-4 border-orange-500"><div class="flex items-center gap-2 mb-1 flex-wrap"><span class="text-xs font-semibold text-gray-500">Phản biện · Vòng 9</span><span class="text-xs font-bold px-2 py-0.5 rounded-full bg-red-100 text-red-700 border border-red-300">✗ GIẢ</span><span class="text-xs text-gray-400">85%</span></div><p class="text-gray-800 text-sm whitespace-pre-wrap">"Việc công an phường Thuận Giao công khai thông tin chi tiết về thời gian, địa điểm, tang vật và số người liên quan thể hiện sự minh bạch và trách nhiệm trong công tác điều tra, tăng độ tin cậy của sự kiện" là ý kiến của đối thủ. Tuy nhiên, sự minh bạch trong việc công bố thông tin không đồng nghĩa với việc thông tin đó hoàn toàn chính xác hoặc không bị thổi phồng, đặc biệt khi không có bằng chứng hình ảnh, video hay nhân chứng độc lập xác nhận. Ngoài ra, việc chỉ dựa vào lời khai và báo cáo của một cơ quan duy nhất có thể dẫn đến sai lệch do áp lực truyền thông hoặc mục đích tạo hiệu ứng xã hội. Luận điểm mới: Phân tích đa phương thức của COOLANT cho thấy mức độ tương tác giữa ảnh và văn bản rất thấp (similarity 0.11) với độ mơ hồ thấp (0.49), đây là dấu hiệu điển hình của tin giả khi ảnh bị ghép sai ngữ cảnh hoặc chỉnh sửa để đánh lừa người đọc. Sự không nhất quán này không thể bị bỏ qua vì ảnh minh họa sai lệch làm giảm nghiêm trọng độ tin cậy của claim, đặc biệt trong bối cảnh thiếu bằng chứng độc lập và xác nhận từ các cơ quan chức năng khác.</p><div class="mt-2 text-xs text-gray-500 italic border-t border-gray-200 pt-1">Nhượng bộ: Đối thủ đúng khi nhấn mạnh rằng công an phường Thuận Giao là nguồn chính thức và có thẩm quyền, điều này làm tăng khả năng sự kiện có thật; tuy nhiên, thiếu bằng chứng độc lập và mâu thuẫn đa phương thức vẫn là vấn đề nghiêm trọng cần xem xét.</div><div class="flex gap-2 mt-2 flex-wrap"><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Bằng chứng: 4</span><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Lập luận: 5</span><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Phản bác: 4</span></div></div></div><div class="flex justify-start mb-3"><div class="max-w-[75%] rounded-xl p-4 bg-blue-50 border-l-4 border-blue-500"><div class="flex items-center gap-2 mb-1 flex-wrap"><span class="text-xs font-semibold text-gray-500">Bảo vệ · Vòng 10</span><span class="text-xs font-bold px-2 py-0.5 rounded-full bg-green-100 text-green-700 border border-green-300">✓ THẬT</span><span class="text-xs text-gray-400">88%</span></div><p class="text-gray-800 text-sm whitespace-pre-wrap">"Việc chỉ dựa vào lời khai và báo cáo của một cơ quan duy nhất có thể dẫn đến sai lệch do áp lực truyền thông hoặc mục đích tạo hiệu ứng xã hội" là luận điểm của đối thủ. Tuy nhiên, luận điểm này chưa xem xét rằng trong hệ thống pháp luật Việt Nam, các cơ quan công an địa phương chịu sự giám sát chặt chẽ của cấp trên và các cơ quan thanh tra, kiểm tra, do đó việc công bố thông tin sai lệch hoặc thổi phồng có thể bị phát hiện và xử lý nghiêm minh. Hơn nữa, việc công an phường Thuận Giao công khai chi tiết về tang vật, thời gian, địa điểm và số người liên quan không chỉ là hành động mang tính minh bạch mà còn là trách nhiệm pháp lý nhằm đảm bảo quyền lợi của các bên liên quan và sự công bằng trong xử lý vụ việc. Luận điểm mới: Ngoài ra, các báo chính thống như Tiền Phong và Báo Mới đều trích dẫn thông tin từ công an phường Thuận Giao với nội dung nhất quán, cho thấy sự đồng thuận trong việc xác nhận sự kiện, đồng thời không có dấu hiệu nào cho thấy các báo này bị thao túng hay lan truyền tin giả, điều này củng cố thêm tính xác thực của claim.</p><div class="mt-2 text-xs text-gray-500 italic border-t border-gray-200 pt-1">Nhượng bộ: Đối thủ đúng khi nhấn mạnh rằng việc thiếu bằng chứng hình ảnh, video minh chứng trực tiếp là điểm cần lưu ý; tuy nhiên, điều này không đủ để phủ nhận tính xác thực của claim khi có bằng chứng văn bản và nguồn tin chính thức xác nhận.</div><div class="flex gap-2 mt-2 flex-wrap"><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Bằng chứng: 4</span><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Lập luận: 5</span><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Phản bác: 4</span></div></div></div><div class="flex justify-end mb-3"><div class="max-w-[75%] rounded-xl p-4 bg-orange-50 border-r-4 border-orange-500"><div class="flex items-center gap-2 mb-1 flex-wrap"><span class="text-xs font-semibold text-gray-500">Phản biện · Vòng 10</span><span class="text-xs font-bold px-2 py-0.5 rounded-full bg-red-100 text-red-700 border border-red-300">✗ GIẢ</span><span class="text-xs text-gray-400">85%</span></div><p class="text-gray-800 text-sm whitespace-pre-wrap">"Việc công an phường Thuận Giao công khai chi tiết về tang vật, thời gian, địa điểm và số người liên quan không chỉ là hành động mang tính minh bạch mà còn là trách nhiệm pháp lý nhằm đảm bảo quyền lợi của các bên liên quan và sự công bằng trong xử lý vụ việc" là ý kiến của đối thủ. Tuy nhiên, sự minh bạch trong công bố thông tin không loại trừ khả năng thông tin bị thao túng hoặc phóng đại nhằm tạo hiệu ứng xã hội, đặc biệt khi không có bằng chứng hình ảnh, video hay nhân chứng độc lập xác nhận. Ngoài ra, đối thủ chưa giải thích được tại sao các nguồn chính thống lại đồng loạt sử dụng một ảnh minh họa không liên quan với điểm tương đồng rất thấp (similarity 0.11) và độ mơ hồ thấp (0.49) theo phân tích đa phương thức của COOLANT, điều này không chỉ làm giảm độ tin cậy mà còn là dấu hiệu điển hình của tin giả. Luận điểm mới: Trong nhiều trường hợp tin giả, việc sử dụng ảnh minh họa sai lệch nhằm đánh lừa người đọc là thủ đoạn phổ biến, và sự không nhất quán đa phương thức giữa ảnh và văn bản là tín hiệu cảnh báo quan trọng mà phe REAL phải giải thích rõ ràng để củng cố tính xác thực của claim.</p><div class="mt-2 text-xs text-gray-500 italic border-t border-gray-200 pt-1">Nhượng bộ: Đối thủ đúng khi nhấn mạnh rằng công an phường Thuận Giao là cơ quan có thẩm quyền và có trách nhiệm pháp lý trong việc công bố thông tin, điều này làm tăng khả năng sự kiện có thật; tuy nhiên, thiếu bằng chứng độc lập và mâu thuẫn đa phương thức vẫn là vấn đề nghiêm trọng cần xem xét.</div><div class="flex gap-2 mt-2 flex-wrap"><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Bằng chứng: 4</span><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Lập luận: 5</span><span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Phản bác: 4</span></div></div></div></div></div><div class="mb-6"><div class="bg-white rounded-xl shadow p-6"><h2 class="text-lg font-semibold text-gray-800 mb-4">Phán quyết</h2><div class="flex items-center gap-4 mb-4"><span class="text-4xl font-bold text-red-600">Giả</span><span class="text-gray-500 text-sm">FAKE</span><span class="ml-auto text-gray-600 font-medium">67% tin cậy</span></div><div class="w-full bg-gray-200 rounded-full h-3 mb-6"><div class="h-3 rounded-full transition-all bg-red-500" style="width: 67%;"></div></div><div class="mb-6"><div class="text-sm font-medium text-gray-700 mb-2">Phân bổ trọng số <span class="text-gray-400 font-normal text-xs">(nhấn vào từng cột để xem chi tiết)</span></div><div class="flex rounded-lg h-10"><button type="button" class="group relative bg-purple-400 flex flex-col items-center justify-center text-white text-xs font-medium leading-tight cursor-pointer first:rounded-l-lg transition-opacity " style="flex: 0.05 1 0%;"><span>PhoBERT 5%</span><span class="text-purple-100 text-[10px]">SUPPORTED</span></button><button type="button" class="group relative bg-teal-400 flex flex-col items-center justify-center text-white text-xs font-medium leading-tight cursor-pointer transition-opacity " style="flex: 0.3 1 0%;"><span>COOLANT 30%</span><span class="text-teal-100 text-[10px]">FAKE</span></button><button type="button" class="group relative bg-amber-400 flex items-center justify-center text-white text-xs font-medium cursor-pointer last:rounded-r-lg transition-opacity " style="flex: 0.15 1 0%;">Bằng chứng 15%</button></div><p class="text-[11px] text-gray-400 mt-1">Điểm cuối = 0.05 × PhoBERT (tham khảo) + 0.30 × COOLANT + 0.15 × Bằng chứng + 0.50 × Tranh luận (dựa trên bằng chứng)</p></div><p class="text-gray-700 mb-3">Phân tích Model: PhoBERT_VIFACTCHECK cho tín hiệu 'SUPPORTED' với độ tin cậy cao (92.2%), cho thấy văn bản của claim có nội dung được hỗ trợ bởi dữ liệu văn bản phân tích. Tuy nhiên, COOLANT lại cho tín hiệu 'FAKE' với độ tin cậy 85.9%, chỉ ra sự không nhất quán rõ ràng giữa hình ảnh minh họa và nội dung claim, tức là ảnh không phản ánh đúng sự kiện được mô tả. Do hai model đo hai khía cạnh khác nhau (văn bản và sự phù hợp đa phương thức), sự mâu thuẫn này không hoàn toàn phủ nhận claim nhưng là dấu hiệu cảnh báo nghiêm trọng về tính xác thực của thông tin khi đa phương thức không đồng thuận. Phân tích Bằng chứng: Các nguồn chính thống không cung cấp bằng chứng hình ảnh, video hay độc lập xác nhận sự kiện, mà chủ yếu dựa vào thông tin từ Công an phường Thuận Giao. Mặc dù đây là nguồn tin chính thức và có thẩm quyền, việc chỉ dựa vào một nguồn duy nhất, không có bằng chứng vật chất minh chứng trực tiếp, làm giảm độ tin cậy tổng thể. Các nguồn không chính thống có dấu hiệu sao chép lại cùng một tin, không tạo thành bằng chứng độc lập. Phân tích Tranh luận: Hai bên tranh luận cân bằng, đều thừa nhận điểm mạnh và yếu của nhau. Bên ủng hộ claim nhấn mạnh tính chính thức và trách nhiệm pháp lý của công an phường, trong khi bên phản đối chỉ ra thiếu bằng chứng đa phương thức và khả năng thông tin bị thổi phồng hoặc sai lệch do áp lực truyền thông. Sự không nhất quán giữa ảnh và claim là điểm yếu lớn, ảnh minh họa không liên quan có thể gây hiểu nhầm và làm giảm độ tin cậy. Kết luận: Mặc dù claim có cơ sở từ nguồn tin chính thức và văn bản được hỗ trợ, nhưng thiếu bằng chứng độc lập, không có hình ảnh/video minh chứng, cùng với sự không phù hợp đa phương thức giữa ảnh và claim, làm tăng nghi ngờ về tính xác thực. Do đó, kết luận cuối cùng là claim "Nửa đêm đột kích vườn chuối, phát hiện nhóm người đang làm chuyện mờ ám" là FAKE, tức không đủ cơ sở xác thực sự kiện như mô tả.</p><p class="text-gray-500 text-sm mb-4">Người dùng nên thận trọng khi tiếp nhận thông tin này do thiếu bằng chứng độc lập và sự không nhất quán đa phương thức. Cần chờ thêm các báo cáo chính thức có minh chứng hình ảnh, video hoặc xác nhận từ nhiều nguồn độc lập trước khi tin tưởng hoàn toàn.</p><div class="mb-4 border border-gray-200 rounded-lg overflow-hidden"><button type="button" class="w-full flex items-center justify-between px-4 py-3 bg-gray-50 hover:bg-gray-100 text-sm font-medium text-gray-700 transition-colors"><span>🔍 Tại sao phán quyết này?</span><span class="text-gray-400">▼</span></button></div><div class="mb-4"><div class="text-sm font-medium text-gray-700 mb-1">Nguồn tham khảo</div><ul class="list-disc list-inside space-y-1"><li><a href="https://tienphong.vn/nua-dem-dot-kich-vuon-chuoi-phat-hien-nhom-nguoi-dang-lam-chuyen-mo-am-post1889464.tpo" target="_blank" rel="noreferrer" class="text-blue-600 hover:underline text-sm truncate">https://tienphong.vn/nua-dem-dot-kich-vuon-chuoi-phat-hien-nhom-nguoi-dang-lam-chuyen-mo-am-post1889464.tpo</a></li><li><a href="https://baomoi.com/nua-dem-dot-kich-vuon-chuoi-phat-hien-nhom-nguoi-dang-lam-chuyen-mo-am-c56375803.epi" target="_blank" rel="noreferrer" class="text-blue-600 hover:underline text-sm truncate">https://baomoi.com/nua-dem-dot-kich-vuon-chuoi-phat-hien-nhom-nguoi-dang-lam-chuyen-mo-am-c56375803.epi</a></li><li><a href="https://www.24h.com.vn/an-ninh-xa-hoi/nua-dem-dot-kich-vuon-chuoi-phat-hien-nhom-nguoi-dang-lam-chuyen-mo-am-c51a1806508.html" target="_blank" rel="noreferrer" class="text-blue-600 hover:underline text-sm truncate">https://www.24h.com.vn/an-ninh-xa-hoi/nua-dem-dot-kich-vuon-chuoi-phat-hien-nhom-nguoi-dang-lam-chuyen-mo-am-c51a1806508.html</a></li></ul></div><div class="flex gap-3 flex-wrap"><a href="http://localhost:8000/api/download/debate/35a27da4-e93c-46e2-8507-f07ba4c808b1" download="" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium transition-colors">Tải bản ghi tranh luận</a><a href="http://localhost:8000/api/download/verdict/35a27da4-e93c-46e2-8507-f07ba4c808b1" download="" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium transition-colors">Tải bản phán quyết</a></div></div></div><div class="mb-6"><div class="bg-white rounded-xl shadow p-4"><h2 class="text-lg font-semibold text-gray-800 mb-4">Bằng chứng</h2><div class="flex gap-2 mb-4"><button class="px-4 py-2 rounded-lg text-sm font-medium transition-colors bg-blue-600 text-white">Nguồn ủng hộ (12)</button><button class="px-4 py-2 rounded-lg text-sm font-medium transition-colors bg-gray-100 text-gray-600 hover:bg-gray-200">Nguồn phản bác (12)</button></div><div class="space-y-2"><div class="border border-gray-200 rounded-lg p-3"><div class="flex items-start justify-between gap-2 mb-1"><a href="https://thanhnien.vn/hoai-tu-chan-do-tu-dap-thuoc-chua-dau-nhuc-185261027152701684.htm" target="_blank" rel="noreferrer" class="text-blue-600 hover:underline text-sm font-medium line-clamp-2">Hoại tử chân do tự đắp thuốc chữa đau nhức</a><span class="text-xs px-2 py-0.5 rounded-full whitespace-nowrap bg-green-100 text-green-700">Đáng tin</span></div><p class="text-gray-600 text-xs line-clamp-3">Sức khỏe
+Hoại tử chân do tự đắp thuốc chữa đau nhức
+Duy Tân
+                27/10/2026 15:40 GMT+7
+            
+                Chia sẻ
+        
+    
+    .show-ac {
+        overflow: hidden;
+    }
+    .detail__cmain .social-top {
+        background: transparent;
+        padding: 8px 0px;
+    }
+    .detail__cmain .social-top .detail-social .item {
+        width: 23px;
+        height: 23px;
+    }
+    .detail__cmain .social-top .detail-social {
+        display: flex;
+        align-items: center;
+  ...</p></div><div class="border border-gray-200 rounded-lg p-3"><div class="flex items-start justify-between gap-2 mb-1"><a href="https://tuoitre.vn/vi-sao-hon-32ha-vuon-cay-hoa-mau-cua-nguoi-dan-o-vinh-long-chim-trong-nuoc-100261021115247071.htm" target="_blank" rel="noreferrer" class="text-blue-600 hover:underline text-sm font-medium line-clamp-2">Vì sao hơn 32ha vườn cây, hoa màu của người dân ở Vĩnh Long chìm trong nước? - Tuổi Trẻ Online</a><span class="text-xs px-2 py-0.5 rounded-full whitespace-nowrap bg-green-100 text-green-700">Đáng tin</span></div><p class="text-gray-600 text-xs line-clamp-3">Podcast
+                                                
+                                            
+                                            
+                                                
+                                                    
+                                                        
+                                                            
+                                                            
+                                                        
+     ...</p></div><div class="border border-gray-200 rounded-lg p-3"><div class="flex items-start justify-between gap-2 mb-1"><a href="https://tuoitre.vn/khi-son-tra-gap-nan-mieng-con-qua-chuoi-an-do-cai-gia-cua-thoi-quen-cho-dong-vat-hoang-da-an-100261025151644122.htm" target="_blank" rel="noreferrer" class="text-blue-600 hover:underline text-sm font-medium line-clamp-2">Khỉ Sơn Trà gặp nạn, miệng còn quả chuối ăn dở</a><span class="text-xs px-2 py-0.5 rounded-full whitespace-nowrap bg-green-100 text-green-700">Đáng tin</span></div><p class="text-gray-600 text-xs line-clamp-3">Podcast
+                                                
+                                            
+                                            
+                                                
+                                                    
+                                                        
+                                                            
+                                                            
+                                                        
+     ...</p></div><div class="border border-gray-200 rounded-lg p-3"><div class="flex items-start justify-between gap-2 mb-1"><a href="https://vnexpress.net/5-cach-thu-gian-giup-ngu-ngon-5129669.html" target="_blank" rel="noreferrer" class="text-blue-600 hover:underline text-sm font-medium line-clamp-2">5 cách thư giãn giúp ngủ ngon - Báo VnExpress Sức khỏe</a><span class="text-xs px-2 py-0.5 rounded-full whitespace-nowrap bg-green-100 text-green-700">Đáng tin</span></div><p class="text-gray-600 text-xs line-clamp-3">5 cách thư giãn giúp ngủ ngon 
+Đọc sách, tắm nước ấm, ngâm chân, ăn nhẹ với chuối hoặc sữa chua giúp giải tỏa căng thẳng, dễ đi vào giấc ngủ hơn.
+	
+Sau một ngày làm việc, học tập, đầu óc có thể vẫn bận rộn với những lo toan, áp lực. Dành thời gian thư giãn vào buổi tối giúp tinh thần dịu lại, giảm cảm giác căng thẳng và tạo khoảng nghỉ cần thiết trước khi ngủ.
+Tắt điện thoại, giảm tiếp xúc với màn hình
+Theo 
+Hindustan Times, 
+dành thời gian liên tục cho điện thoại, máy tính hoặc tivi trước khi n...</p></div><div class="border border-gray-200 rounded-lg p-3"><div class="flex items-start justify-between gap-2 mb-1"><a href="https://tuoitre.vn/ban-doc/tieu-diem.htm" target="_blank" rel="noreferrer" class="text-blue-600 hover:underline text-sm font-medium line-clamp-2">Tin tức, video clip các vấn đề tiêu điểm trong ngày</a><span class="text-xs px-2 py-0.5 rounded-full whitespace-nowrap bg-green-100 text-green-700">Đáng tin</span></div><p class="text-gray-600 text-xs line-clamp-3">N&amp;#xFA;i s&amp;#x1EA1;t l&amp;#x1EDF; &amp;#x111;e d&amp;#x1ECD;a nh&amp;#xE0; d&amp;#xE2;n, Gia Lai t&amp;#xED;nh ph&amp;#x1B0;&amp;#x1A1;ng &amp;#xE1;n san ph&amp;#x1EB3;ng th&amp;#x1EBF; n&amp;#xE0;o?
+                
+                
+B&amp;#x1EA1;n &amp;#x111;&amp;#x1ECD;c
+                
+Ng&amp;#xE0;y 27-10, &amp;#xF4;ng Ph&amp;#x1EA1;m Anh Tu&amp;#x1EA5;n, Ch&amp;#x1EE7; t&amp;#x1ECB;ch UBND t&amp;#x1EC9;nh Gia Lai, cho hay UBND t&amp;#x1EC9;nh s&amp;#x1EBD; tr&amp;#xEC;nh Ban Th&amp;#x1B0;&amp;#x1EDD;ng v&amp;#x1EE5; T&amp;#x1EC9;nh &amp;#x1EE7;y xin &amp;#xFD; ki&amp;#x1EBF;n v&amp;#x1EC1; ph&amp;#x1B0;&amp;#x1A1;ng &amp;#xE1;n x&amp;#...</p></div><div class="border border-gray-200 rounded-lg p-3"><div class="flex items-start justify-between gap-2 mb-1"><a href="https://tuoitre.vn/da-quy-da-no-vang-roi-them-ly-do-de-di-da-lat-100261025100407772.htm" target="_blank" rel="noreferrer" class="text-blue-600 hover:underline text-sm font-medium line-clamp-2">Hoa dã quỳ đã nở vàng rồi, thêm lý do để đi Đà Lạt - Tuổi Trẻ Online</a><span class="text-xs px-2 py-0.5 rounded-full whitespace-nowrap bg-green-100 text-green-700">Đáng tin</span></div><p class="text-gray-600 text-xs line-clamp-3">Podcast
+                                                
+                                            
+                                            
+                                                
+                                                    
+                                                        
+                                                            
+                                                            
+                                                        
+     ...</p></div><div class="border border-gray-200 rounded-lg p-3"><div class="flex items-start justify-between gap-2 mb-1"><a href="https://tuoitre.vn/vi-ngheo-gui-3-con-sinh-3-vao-mai-am-den-luc-don-ve-cha-me-noi-nhau-qua-doi-3-anh-em-vao-dai-hoc-100261024001414519.htm" target="_blank" rel="noreferrer" class="text-blue-600 hover:underline text-sm font-medium line-clamp-2">Vì nghèo gửi 3 con sinh 3 vào mái ấm, đến lúc đón về cha mẹ nối nhau qua đời, 3 anh em vào đại học - Tuổi Trẻ Online</a><span class="text-xs px-2 py-0.5 rounded-full whitespace-nowrap bg-green-100 text-green-700">Đáng tin</span></div><p class="text-gray-600 text-xs line-clamp-3">C&amp;#xF3; nh&amp;#x1EEF;ng ng&amp;#x1B0;&amp;#x1EDD;i m&amp;#x1EB9; n&amp;#x1ED7; l&amp;#x1EF1;c m&amp;#x1ED9;t m&amp;#xEC;nh, l&amp;#x1EF1;a tr&amp;#xE1;i c&amp;#xE2;y 15 ti&amp;#x1EBF;ng m&amp;#x1ED7;i ng&amp;#xE0;y nu&amp;#xF4;i con v&amp;#xE0;o &amp;#x111;&amp;#x1EA1;i h&amp;#x1ECD;c</p></div><div class="border border-gray-200 rounded-lg p-3"><div class="flex items-start justify-between gap-2 mb-1"><a href="https://vtv.vn/tu-loi-ru-den-am-nhac-dan-gian-ban-sac-viet-tao-suc-hut-tai-cac-dai-nhac-hoi-100261021092137693.htm" target="_blank" rel="noreferrer" class="text-blue-600 hover:underline text-sm font-medium line-clamp-2">Từ lời ru đến âm nhạc dân gian: Bản sắc Việt tạo sức hút tại các đại nhạc hội</a><span class="text-xs px-2 py-0.5 rounded-full whitespace-nowrap bg-gray-100 text-gray-600">Không rõ</span></div><p class="text-gray-600 text-xs line-clamp-3">Văn hóa - Giải trí
+                                                            
+                            
+Từ lời ru đến âm nhạc dân gian: Bản sắc Việt tạo sức hút tại các đại nhạc hội
+                        
+                        
+                            
+                                
+            
+            Tuấn Việt - Ảnh: YeaH1, BTC V Concert
+    
+        
+        23/10/2026 08:06 GMT+7
+    
+                                
+                                    
+                  ...</p></div><div class="border border-gray-200 rounded-lg p-3"><div class="flex items-start justify-between gap-2 mb-1"><a href="https://tuoitre.vn/kinh-tien-thay-nguyen-loc-van-nghe-tieng-thay-giang-kieu-trong-vuon-nang-10026102710025392.htm" target="_blank" rel="noreferrer" class="text-blue-600 hover:underline text-sm font-medium line-clamp-2">Kính tiễn thầy Nguyễn Lộc: Vẫn nghe tiếng thầy giảng Kiều trong vườn nắng - Tuổi Trẻ Online</a><span class="text-xs px-2 py-0.5 rounded-full whitespace-nowrap bg-green-100 text-green-700">Đáng tin</span></div><p class="text-gray-600 text-xs line-clamp-3">X&amp;#xFA;c &amp;#x111;&amp;#x1ED9;ng ng&amp;#x1B0;&amp;#x1EDD;i th&amp;#x1EA7;y ngo&amp;#xE0;i 80 tu&amp;#x1ED5;i m&amp;#xFA;a v&amp;#x169; &amp;#x111;&amp;#x1EA1;o c&amp;#x1EA3;i l&amp;#x1B0;&amp;#x1A1;ng c&amp;#xF9;ng h&amp;#x1ECD;c tr&amp;#xF2; l&amp;#xE0; nh&amp;#x1EEF;ng ng&amp;#xF4;i sao</p></div><div class="border border-gray-200 rounded-lg p-3"><div class="flex items-start justify-between gap-2 mb-1"><a href="https://tuoitre.vn/nha-van-doan-thach-bien-suc-khoe-suy-kiet-100261022120716192.htm" target="_blank" rel="noreferrer" class="text-blue-600 hover:underline text-sm font-medium line-clamp-2">Nhà văn Đoàn Thạch Biền sức khỏe suy kiệt - Tuổi Trẻ Online</a><span class="text-xs px-2 py-0.5 rounded-full whitespace-nowrap bg-green-100 text-green-700">Đáng tin</span></div><p class="text-gray-600 text-xs line-clamp-3">Podcast
+                                                
+                                            
+                                            
+                                                
+                                                    
+                                                        
+                                                            
+                                                            
+                                                        
+     ...</p></div><div class="border border-gray-200 rounded-lg p-3"><div class="flex items-start justify-between gap-2 mb-1"><a href="https://vnexpress.net/giao-su-nguyen-loc-nguoi-mo-nhung-chan-troi-5137116.html" target="_blank" rel="noreferrer" class="text-blue-600 hover:underline text-sm font-medium line-clamp-2">Giáo sư Nguyễn Lộc, người mở những chân trời - Báo VnExpress Giải trí</a><span class="text-xs px-2 py-0.5 rounded-full whitespace-nowrap bg-green-100 text-green-700">Đáng tin</span></div><p class="text-gray-600 text-xs line-clamp-3">Giáo sư Nguyễn Lộc, người mở những chân trời 
+Giáo sư Nguyễn Lộc mang tinh thần khai phóng, trao cơ hội cho thế hệ trẻ mở ra chân trời học thuật mới.
+	
+Giáo sư, Nhà giáo ưu tú Nguyễn Lộc, nhà nghiên cứu văn học cổ điển Việt Nam, nguyên Hiệu trưởng đầu tiên Đại học Văn Hiến, qua đời lúc 13h hôm 25/10 tại nhà riêng ở phường Thông Tây Hội (TP HCM), ở tuổi 90.
+Nhà văn Nhật Chiêu, 75 tuổi, người được nhà giáo Nguyễn Lộc dìu dắt những ngày đầu bước chân vào sự nghiệp giảng dạy, gửi đến VnExpress bài t...</p></div><div class="border border-gray-200 rounded-lg p-3"><div class="flex items-start justify-between gap-2 mb-1"><a href="https://vtv.vn/bat-giu-hang-tram-doi-tuong-lap-o-nhom-lua-dao-xuyen-quoc-gia-tai-thanh-hoa-100261026204251254.htm" target="_blank" rel="noreferrer" class="text-blue-600 hover:underline text-sm font-medium line-clamp-2">Bắt giữ hàng trăm đối tượng lập ổ nhóm lừa đảo xuyên quốc gia tại Thanh Hóa</a><span class="text-xs px-2 py-0.5 rounded-full whitespace-nowrap bg-gray-100 text-gray-600">Không rõ</span></div><p class="text-gray-600 text-xs line-clamp-3">Pháp luật
+                                                                                    
+                                        
+Bắt giữ hàng trăm đối tượng lập ổ nhóm lừa đảo xuyên quốc gia tại Thanh Hóa
+                                    
+                                    
+            
+            Ban Thời sự
+    
+        
+        26/10/2026 21:59 GMT+7
+    
+                                    
+                                    
+                                    
+    
+        
+  ...</p></div></div></div></div></div></div>
+    <script type="module" src="./Kiểm tra tin giả_files/main.tsx"></script>
+  
+
+</body></html>

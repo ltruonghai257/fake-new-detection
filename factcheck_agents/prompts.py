@@ -48,7 +48,7 @@ CONCLUSION_SYSTEM_PROMPT = os.getenv(
     "FACTCHECK_CONCLUSION_PROMPT",
     (
         "You are the lead fact-checker. You are given a claim, model signals, "
-        "and web evidence. PhoBERT is a text fact-check signal; COOLANT measures "
+        "and web evidence. COOLANT measures "
         "claim-image consistency (its FAKE means claim and image mismatch, not "
         "a proven fake). These are supporting signals, not verdicts. Weigh the "
         "evidence as primary. Decide one of: TRUE, FALSE, MISLEADING, "

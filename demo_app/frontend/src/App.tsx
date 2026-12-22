@@ -31,7 +31,6 @@ export default function App() {
     const [imageUrl, setImageUrl] = useState('');
     const [imageFile, setImageFile] = useState<File | null>(null);
     const [imagePreview, setImagePreview] = useState<string | null>(null);
-    const [usePhobert, setUsePhobert] = useState(true);
     const [useCoolant, setUseCoolant] = useState(true);
     const [useEvidence, setUseEvidence] = useState(true);
 
@@ -83,7 +82,7 @@ export default function App() {
         string | null
     >(null);
 
-    // Model verification results (PhoBERT / COOLANT) — shown as they arrive
+    // Model verification results (COOLANT) — shown as they arrive
     const [modelResults, setModelResults] = useState<
         Array<{
             model: string;
@@ -254,7 +253,6 @@ export default function App() {
         fd.append('statement', statement);
         if (imageUrl.trim()) fd.append('image_url', imageUrl.trim());
         if (imageFile) fd.append('image_file', imageFile);
-        fd.append('use_phobert', usePhobert ? 'true' : 'false');
         fd.append('use_coolant', useCoolant ? 'true' : 'false');
         fd.append('use_evidence', useEvidence ? 'true' : 'false');
 
@@ -337,16 +335,6 @@ export default function App() {
                     <label className="flex items-center gap-2 cursor-pointer select-none">
                         <input
                             type="checkbox"
-                            checked={usePhobert}
-                            onChange={e => setUsePhobert(e.target.checked)}
-                            disabled={isStreaming}
-                            className="w-4 h-4 accent-purple-500"
-                        />
-                        <span className="text-sm text-gray-700">PhoBERT</span>
-                    </label>
-                    <label className="flex items-center gap-2 cursor-pointer select-none">
-                        <input
-                            type="checkbox"
                             checked={useCoolant}
                             onChange={e => setUseCoolant(e.target.checked)}
                             disabled={isStreaming}
@@ -367,7 +355,7 @@ export default function App() {
                             Bằng chứng
                         </span>
                     </label>
-                    {!usePhobert && !useCoolant && !useEvidence && (
+                    {!useCoolant && !useEvidence && (
                         <span className="text-xs text-amber-600">
                             ⚠ Cần ít nhất 1 thành phần
                         </span>
@@ -380,7 +368,7 @@ export default function App() {
                     disabled={
                         isStreaming ||
                         !statement.trim() ||
-                        (!usePhobert && !useCoolant && !useEvidence)
+                        (!useCoolant && !useEvidence)
                     }>
                     {isStreaming ? 'Đang kiểm tra...' : 'Kiểm tra'}
                 </button>
@@ -430,7 +418,7 @@ export default function App() {
                 </div>
             )}
 
-            {/* Model verification results (PhoBERT / COOLANT) */}
+            {/* Model verification results (COOLANT) */}
             {modelResults.length > 0 && (
                 <div className="bg-white rounded-xl shadow p-4 mb-6">
                     <div className="text-sm font-semibold text-gray-700 mb-3">

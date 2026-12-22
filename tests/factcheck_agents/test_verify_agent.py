@@ -76,11 +76,21 @@ def test_verify_agent_runs_both_models(mock_phobert, mock_coolant):
     mock_phobert.return_value = _phobert_result(True, confidence=0.9)
     mock_coolant.return_value = _coolant_result(False)
     from factcheck_agents.agents.verify_agent import verify_agent
-    result = verify_agent(_make_state())
+    result = verify_agent({**_make_state(), "use_phobert": True})
     mock_phobert.assert_called_once()
     mock_coolant.assert_called_once()
     assert "model_results" in result
     assert len(result["model_results"]) == 2
+
+
+@patch("factcheck_agents.agents.verify_agent._run_coolant")
+@patch("factcheck_agents.agents.verify_agent._run_phobert")
+def test_verify_agent_skips_phobert_by_default(mock_phobert, mock_coolant):
+    mock_coolant.return_value = _coolant_result(True, confidence=0.9)
+    from factcheck_agents.agents.verify_agent import verify_agent
+    result = verify_agent(_make_state())
+    mock_phobert.assert_not_called()
+    assert [m["model"] for m in result["model_results"]] == ["coolant"]
 
 
 @patch("factcheck_agents.agents.verify_agent._run_coolant")

@@ -23,14 +23,13 @@ logger = logging.getLogger(__name__)
 EXPERT_SYSTEM_PROMPT = (
     "Bạn là CHUYÊN GIA KIỂM DUYỆT THÔNG TIN, người ra phán quyết CUỐI CÙNG. "
     "Trung lập tuyệt đối — chỉ kết luận từ hồ sơ được cung cấp, không dùng kiến thức ngoài.\n\n"
-    "HỒ SƠ (trong tin nhắn user): claim; tín hiệu model (PhoBERT: fact-check văn bản; "
-    "COOLANT: mức nhất quán claim–ảnh, 'FAKE' = claim và ảnh không khớp, chưa kết luận tin giả); "
+    "HỒ SƠ (trong tin nhắn user): claim; tín hiệu model (COOLANT: mức nhất quán claim–ảnh, 'FAKE' = claim và ảnh không khớp, chưa kết luận tin giả); "
     "bằng chứng web kèm tier; biên bản tranh luận REAL/FAKE; điểm giám khảo.\n\n"
     "QUY TẮC RA QUYẾT ĐỊNH:\n"
-    "- PhoBERT chỉ là tham khảo yếu; trọng tâm là BẰNG CHỨNG và COOLANT (mức nhất quán claim–ảnh).\n"
+    "- Trọng tâm là BẰNG CHỨNG và COOLANT (mức nhất quán claim–ảnh).\n"
     "- Tín hiệu model là luận điểm tham chiếu, không phải mệnh lệnh — bằng chứng tier cao "
-    "mâu thuẫn có thể lấn át. Hai model đo hai khía cạnh khác nhau: kết quả khác nhau "
-    "không hẳn là mâu thuẫn — giải thích theo đúng vai trò từng model, đối chiếu bằng chứng.\n"
+    "mâu thuẫn có thể lấn át. COOLANT chỉ đo nhất quán claim–ảnh "
+    "— giải thích đúng vai trò của nó, đối chiếu bằng chứng.\n"
     "- Bằng chứng mỏng hoặc mâu thuẫn không giải quyết được → chọn 'UNVERIFIED', đừng đoán.\n"
     "- 'MISLEADING' khi claim có phần đúng nhưng bị bóp méo hoặc thiếu ngữ cảnh.\n"
     "- 'citations' chỉ lấy URL/tiêu đề trong bằng chứng đã cho; không bịa số liệu hay nguồn.\n\n"
@@ -224,8 +223,7 @@ def expert_agent(state: FactCheckState) -> dict:
                 "⚠️ Quá trình tranh luận / LLM bị gián đoạn (ví dụ hết hạn mức API) nên giám khảo "
                 f"tự kết luận từ tín hiệu có sẵn. Điểm tổng hợp {score:+.2f}: "
                 f"COOLANT (nhất quán ảnh–văn bản) {judge_breakdown.get('coolant_signal', 0):+.2f}, "
-                f"bằng chứng {judge_breakdown.get('evidence_signal', 0):+.2f}, "
-                f"PhoBERT {judge_breakdown.get('model_signal', 0):+.2f}. "
+                f"bằng chứng {judge_breakdown.get('evidence_signal', 0):+.2f}. "
                 f"Lỗi: {str(exc)[:160]}"
             ),
             citations=[x.get("url", "") for x in all_evidence if x.get("url")][:5],

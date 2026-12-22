@@ -128,7 +128,7 @@ def verify_agent(state: FactCheckState) -> dict:
         except ImportError:
             pass  # COOLANT will handle the error gracefully
 
-    use_phobert = state.get("use_phobert", True)
+    use_phobert = state.get("use_phobert", False)
     use_coolant = state.get("use_coolant", True)
 
     with ThreadPoolExecutor(max_workers=2) as executor:
@@ -143,18 +143,14 @@ def verify_agent(state: FactCheckState) -> dict:
             else None
         )
 
-    phobert_result = (
-        future_phobert.result()
-        if future_phobert
-        else ModelResult(model="phobert_vifactcheck", available=False, note="disabled by ablation toggle")
-    )
     coolant_result = (
         future_coolant.result()
         if future_coolant
         else ModelResult(model="coolant", available=False, note="disabled by ablation toggle")
     )
 
-    results = [phobert_result, coolant_result]
+    results = [future_phobert.result()] if future_phobert else []
+    results.append(coolant_result)
     signal = _compute_reliability_signal(results)
 
     summary = ", ".join(

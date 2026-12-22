@@ -5,7 +5,6 @@ export interface VerdictExplanation {
     debate_winner: string;
     evidence_summary: string;
     confidence_breakdown: {
-        phobert: number;
         coolant: number;
         evidence: number;
         debate: number;
@@ -43,12 +42,9 @@ export interface EvidenceBreakdown {
 }
 
 export interface WeightBreakdown {
-    phobert: number;
     coolant: number;
     evidence: number;
     argument_scores: ArgumentScore[];
-    phobert_label?: string | null;
-    phobert_probabilities?: Record<string, number> | null;
     coolant_label?: string | null;
     coolant_probabilities?: Record<string, number> | null;
     coolant_similarity?: number | null;

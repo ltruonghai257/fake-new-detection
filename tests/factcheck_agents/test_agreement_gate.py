@@ -67,9 +67,9 @@ def test_model_confidence_does_not_affect_score():
 
     assert a["agreement_score"] == b["agreement_score"]
     # confidences still surfaced for observability
-    assert a["weight_breakdown"]["phobert"] == 0.99
+    assert "phobert" not in a["weight_breakdown"]
     assert a["weight_breakdown"]["coolant"] == 0.01
-    assert b["weight_breakdown"]["phobert"] == 0.0
+    assert b["weight_breakdown"]["coolant"] == 0.0
 
 
 def test_nei_label_no_longer_forces_zero():
@@ -149,87 +149,35 @@ def test_route_coolant_real_high_confidence_forces_debate():
     assert route_after_agreement(state) == "debate"
 
 
-def test_route_coolant_real_low_confidence_skips_debate():
-    """COOLANT REAL with confidence below threshold goes straight to judge."""
-    state = {
+def _coolant_state(label, conf, **extra):
+    return {
         "agreement_score": 0.3,
         "model_results": [
-            {"model": "coolant", "available": True, "label": "REAL", "confidence": 0.5},
-            {
-                "model": "phobert_vifactcheck",
-                "available": True,
-                "label": "FAKE",
-                "confidence": 0.9,
-            },
+            {"model": "coolant", "available": True, "label": label, "confidence": conf}
         ],
-        "evidence_real": [{"source_tier": "trusted"}],
+        **extra,
     }
-    assert route_after_agreement(state) == "judge"
 
 
-def test_route_coolant_fake_high_confidence_forces_debate():
-    """Confident COOLANT FAKE + PhoBERT + evidence → debate (advocates argue the mismatch)."""
-    state = {
-        "agreement_score": 0.3,
-        "model_results": [
-            {
-                "model": "coolant",
-                "available": True,
-                "label": "FAKE",
-                "confidence": 0.95,
-            },
-            {
-                "model": "phobert_vifactcheck",
-                "available": True,
-                "label": "REAL",
-                "confidence": 0.9,
-            },
-        ],
-        "evidence_real": [{"source_tier": "trusted"}],
-    }
+def test_route_coolant_real_low_confidence_debates():
+    """COOLANT REAL always goes to debate, regardless of confidence."""
+    assert route_after_agreement(_coolant_state("REAL", 0.5)) == "debate"
+
+
+def test_route_coolant_fake_high_confidence_stops():
+    """Confident COOLANT FAKE (>= threshold) stops and goes to judge."""
+    assert route_after_agreement(_coolant_state("FAKE", 0.95)) == "judge"
+
+
+def test_route_coolant_fake_low_confidence_debates():
+    """COOLANT FAKE below threshold continues to debate."""
+    assert route_after_agreement(_coolant_state("FAKE", 0.5)) == "debate"
+
+
+def test_route_coolant_real_without_phobert_or_evidence_debates():
+    """Debate no longer requires PhoBERT or retrieved evidence."""
+    state = _coolant_state("REAL", 0.95, evidence_real=[], evidence_fake=[])
     assert route_after_agreement(state) == "debate"
-
-
-def test_route_coolant_real_missing_phobert_skips_debate():
-    """Debate requires PhoBERT to be available."""
-    state = {
-        "agreement_score": 0.3,
-        "model_results": [
-            {
-                "model": "coolant",
-                "available": True,
-                "label": "REAL",
-                "confidence": 0.95,
-            },
-            {"model": "phobert_vifactcheck", "available": False, "label": "N/A"},
-        ],
-        "evidence_real": [{"source_tier": "trusted"}],
-    }
-    assert route_after_agreement(state) == "judge"
-
-
-def test_route_coolant_real_missing_evidence_skips_debate():
-    """Debate requires retrieved evidence."""
-    state = {
-        "agreement_score": 0.3,
-        "model_results": [
-            {
-                "model": "coolant",
-                "available": True,
-                "label": "REAL",
-                "confidence": 0.95,
-            },
-            {
-                "model": "phobert_vifactcheck",
-                "available": True,
-                "label": "FAKE",
-                "confidence": 0.9,
-            },
-        ],
-        "evidence_real": [],
-        "evidence_fake": [],
-    }
-    assert route_after_agreement(state) == "judge"
 
 
 def test_route_no_coolant_falls_back_to_agreement_score():

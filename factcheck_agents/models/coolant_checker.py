@@ -12,9 +12,6 @@ mismatch (expected while the model is still being validated), it returns an
 
 from __future__ import annotations
 
-import json as _json
-import math
-import os
 import sys
 from pathlib import Path
 from typing import Optional
@@ -32,11 +29,6 @@ if str(_PROJECT_ROOT) not in sys.path:
 
 _LABELS = {0: "REAL", 1: "FAKE"}
 
-# Label decision threshold on cosine similarity (calibrated on 9 hand-made
-# pairs: matched 0.33-0.48, mismatched <=0.13). Override via env.
-_SIM_THRESHOLD = float(os.getenv("FACTCHECK_COOLANT_SIM_THRESHOLD", "0.25"))
-_SIM_SCALE = float(os.getenv("FACTCHECK_COOLANT_SIM_SCALE", "0.08"))
-
 
 # Training config of notebooks/pipeline/official_document_thesis.ipynb
 # (PhoBERT 768-d text, ResNet50 2048-d image).
@@ -52,53 +44,14 @@ _OFFICIAL_CFG = {
 }
 
 
-def _read_manifest_metric(run_dir: Path) -> float:
-    """Extract the best validation metric from a run's checkpoint_manifest.json."""
-    man = run_dir / "checkpoint_manifest.json"
-    if not man.exists():
-        return -1.0
-    try:
-        data = _json.loads(man.read_text())
-        metrics = data.get("best_metrics", {})
-        for key in (
-            "val_accuracy",
-            "best_val_accuracy",
-            "best_val_macro_f1",
-            "val_macro_f1",
-        ):
-            val = metrics.get(key)
-            if val is not None:
-                return float(val)
-        return -1.0
-    except Exception:
-        return -1.0
-
-
-def _resolve_ckpt() -> Optional[Path]:
-    """Explicit override wins; else pick the run with the best validation metric.
-
-    Reads ``checkpoint_manifest.json`` from each run directory and selects the
-    one with the highest ``val_accuracy``. Falls back to newest-by-mtime if no
-    manifests are found.
-    """
-    if settings.coolant_ckpt_path:
-        p = Path(settings.coolant_ckpt_path)
-        return p if p.exists() else None
-    root = settings.coolant_search_root()
-    if not root.exists():
-        return None
-    runs = [d for d in root.iterdir() if d.is_dir() and (d / "best_model.pth").exists()]
-    if not runs:
-        return None
-
-    scored = [(_read_manifest_metric(d), d) for d in runs]
-    best_metric = max(s for s, _ in scored)
-    if best_metric > 0:
-        best_dir = max(scored, key=lambda pair: pair[0])[1]
-        return best_dir / "best_model.pth"
-
-    newest = max(runs, key=lambda d: d.stat().st_mtime)
-    return newest / "best_model.pth"
+def _resolve_ckpt() -> Path:
+    """Explicit ``COOLANT_CKPT_PATH`` only — no fallback."""
+    if not settings.coolant_ckpt_path:
+        raise RuntimeError("COOLANT_CKPT_PATH is not set.")
+    p = Path(settings.coolant_ckpt_path)
+    if not p.exists():
+        raise FileNotFoundError(f"COOLANT checkpoint not found: {p}")
+    return p
 
 
 def _extract_internals(out: dict) -> dict:
@@ -160,12 +113,6 @@ class CoolantChecker:
             from src.models.resnet_coolant import PatchedCOOLANT
 
             ckpt_path = _resolve_ckpt()
-            if ckpt_path is None:
-                self._load_error = (
-                    "No COOLANT checkpoint found. Set COOLANT_CKPT_PATH or place a run under "
-                    f"{settings.coolant_search_root()}."
-                )
-                return False
 
             if torch.cuda.is_available():
                 self._device = "cuda"
@@ -291,19 +238,6 @@ class CoolantChecker:
                 internals = _extract_internals(out) if isinstance(out, dict) else {}
 
             label_id = int(max(range(len(probs)), key=lambda i: probs[i]))
-            raw_note = ""
-            sim = internals.get("similarity_score")
-            if sim is not None:
-                # The classifier head is biased to FAKE (matched pairs often get
-                # P(REAL)<0.2) while similarity separates matched (~0.3-0.5) from
-                # mismatched (<~0.15). Decide by similarity; keep raw output in note.
-                raw_note = (
-                    f" [raw head: {_LABELS.get(label_id)} "
-                    f"P(REAL)={probs[0]:.2f}]"
-                )
-                p_real = 1.0 / (1.0 + math.exp(-(sim - _SIM_THRESHOLD) / _SIM_SCALE))
-                probs = [p_real, 1.0 - p_real]
-                label_id = 0 if sim >= _SIM_THRESHOLD else 1
             prob_map = {
                 _LABELS.get(i, str(i)): round(p, 4) for i, p in enumerate(probs)
             }
@@ -349,7 +283,7 @@ class CoolantChecker:
                 label_id=label_id,
                 probabilities=prob_map,
                 confidence=round(probs[label_id], 4),
-                note="multimodal (statement + image) prediction" + raw_note,
+                note="multimodal (statement + image) prediction",
                 workflow_steps=workflow_steps,
                 **internals,
             )

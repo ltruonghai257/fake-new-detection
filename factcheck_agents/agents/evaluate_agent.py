@@ -41,20 +41,12 @@ def evaluate_agent(state: FactCheckState) -> dict:
     evidence_text = build_evidence_text(evidence, statement)
     evidence_count = len(evidence)
 
-    use_phobert = state.get("use_phobert", True)
+    use_phobert = state.get("use_phobert", False)
     use_coolant = state.get("use_coolant", True)
 
     results = []
     if use_phobert:
         results.append(_phobert().predict(statement, evidence_text, evidence_count))
-    else:
-        results.append(
-            {
-                "model": "phobert_vifactcheck",
-                "available": False,
-                "note": "disabled by ablation toggle",
-            }
-        )
     if use_coolant:
         results.append(_coolant().predict(statement, image_path))
     else:
@@ -87,14 +79,9 @@ class EvaluateAgentHandler(BaseTaskHandler):
 
     agent_card_config = AgentCardConfig(
         name="evaluate_agent",
-        description="Runs PhoBERT and COOLANT models on the statement",
+        description="Runs the COOLANT model on the statement",
         version="1.0",
         skills=[
-            {
-                "id": "phobert",
-                "name": "PhoBERT ViFactCheck",
-                "description": "Text model scoring",
-            },
             {
                 "id": "coolant",
                 "name": "COOLANT",

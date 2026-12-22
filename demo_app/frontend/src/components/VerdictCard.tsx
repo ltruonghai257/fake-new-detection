@@ -12,7 +12,7 @@ interface Props {
     requestId: string;
 }
 
-type DetailPanel = 'phobert' | 'coolant' | 'evidence' | null;
+type DetailPanel = 'coolant' | 'evidence' | null;
 
 export default function VerdictCard({
     verdict,
@@ -73,24 +73,6 @@ export default function VerdictCard({
                 <div className="flex rounded-lg h-10">
                     <button
                         type="button"
-                        onClick={() => toggle('phobert')}
-                        className={`group relative bg-purple-400 flex flex-col items-center justify-center text-white text-xs font-medium leading-tight cursor-pointer first:rounded-l-lg transition-opacity ${
-                            openPanel === 'phobert'
-                                ? 'ring-2 ring-purple-600 ring-offset-1'
-                                : ''
-                        }`}
-                        style={{ flex: weightBreakdown.phobert }}>
-                        <span>
-                            PhoBERT {Math.round(weightBreakdown.phobert * 100)}%
-                        </span>
-                        {weightBreakdown.phobert_label && (
-                            <span className="text-purple-100 text-[10px]">
-                                {weightBreakdown.phobert_label}
-                            </span>
-                        )}
-                    </button>
-                    <button
-                        type="button"
                         onClick={() => toggle('coolant')}
                         className={`group relative bg-teal-400 flex flex-col items-center justify-center text-white text-xs font-medium leading-tight cursor-pointer transition-opacity ${
                             openPanel === 'coolant'
@@ -120,18 +102,11 @@ export default function VerdictCard({
                     </button>
                 </div>
                 <p className="text-[11px] text-gray-400 mt-1">
-                    Điểm cuối = 0.05 × PhoBERT (tham khảo) + 0.30 × COOLANT + 0.15 × Bằng
-                    chứng + 0.50 × Tranh luận (dựa trên bằng chứng)
+                    Điểm cuối = 0.30 × COOLANT + 0.15 × Bằng chứng + 0.50 × Tranh luận
+                    (dựa trên bằng chứng)
                 </p>
 
                 {/* ── Detail panels ──────────────────────────────────────────── */}
-                {openPanel === 'phobert' && (
-                    <PhobertDetail
-                        confidence={weightBreakdown.phobert}
-                        label={weightBreakdown.phobert_label}
-                        probabilities={weightBreakdown.phobert_probabilities}
-                    />
-                )}
                 {openPanel === 'coolant' && (
                     <CoolantDetail
                         confidence={weightBreakdown.coolant}
@@ -362,11 +337,6 @@ function ExplanationSection({
                             <div className="space-y-1">
                                 {[
                                     {
-                                        label: 'PhoBERT',
-                                        value: bd.phobert,
-                                        color: 'bg-purple-400',
-                                    },
-                                    {
                                         label: 'COOLANT',
                                         value: bd.coolant,
                                         color: 'bg-teal-400',
@@ -415,66 +385,6 @@ function ExplanationSection({
 
 // ── Detail sub-components ───────────────────────────────────────────────────
 
-function PhobertDetail({
-    confidence,
-    label,
-    probabilities,
-}: {
-    confidence: number;
-    label?: string | null;
-    probabilities?: Record<string, number> | null;
-}) {
-    return (
-        <div className="mt-3 bg-purple-50 border border-purple-200 rounded-lg p-4 text-sm">
-            <div className="font-medium text-purple-800 mb-2">
-                PhoBERT — chi tiết điểm {Math.round(confidence * 100)}%
-            </div>
-            <p className="text-gray-600 mb-3">
-                PhoBERT nhận claim + bằng chứng đã truy xuất, xuất ra 3 logit
-                cho 3 nhãn. Áp dụng{' '}
-                <code className="bg-purple-100 px-1 rounded">softmax</code> để
-                được xác suất, nhãn có xác suất cao nhất được chọn và xác suất
-                đó chính là độ tin cậy.
-            </p>
-            {probabilities && (
-                <div className="space-y-2">
-                    <div className="text-xs font-medium text-gray-500">
-                        Phân phối xác suất:
-                    </div>
-                    {Object.entries(probabilities)
-                        .sort(([, a], [, b]) => b - a)
-                        .map(([lbl, prob]) => (
-                            <div key={lbl} className="flex items-center gap-2">
-                                <span
-                                    className={`w-24 text-xs font-medium ${
-                                        lbl === label
-                                            ? 'text-purple-700'
-                                            : 'text-gray-500'
-                                    }`}>
-                                    {lbl}
-                                    {lbl === label && ' ✓'}
-                                </span>
-                                <div className="flex-1 bg-purple-100 rounded-full h-4 overflow-hidden">
-                                    <div
-                                        className="bg-purple-500 h-4 rounded-full"
-                                        style={{ width: `${prob * 100}%` }}
-                                    />
-                                </div>
-                                <span className="text-xs text-gray-600 w-12 text-right">
-                                    {(prob * 100).toFixed(1)}%
-                                </span>
-                            </div>
-                        ))}
-                </div>
-            )}
-            <p className="text-xs text-gray-400 mt-3">
-                Công thức: confidence = max(softmax(logits)) · Đóng góp 30% vào
-                điểm cuối.
-            </p>
-        </div>
-    );
-}
-
 function CoolantDetail({
     confidence,
     label,
@@ -501,8 +411,8 @@ function CoolantDetail({
             <p className="text-gray-600 mb-3">
                 COOLANT là mô hình đa phương thức duy nhất nhìn vào{' '}
                 <b>hình ảnh</b>: nó đo ảnh có khớp với nội dung claim hay không.
-                Tin giả thường dùng ảnh cũ/ghép/sai ngữ cảnh — PhoBERT và nguồn
-                văn bản không thấy được điều này. Kết quả được đưa vào cả{' '}
+                Tin giả thường dùng ảnh cũ/ghép/sai ngữ cảnh — nguồn văn bản
+                không thấy được điều này. Kết quả được đưa vào cả{' '}
                 <b>tranh luận</b> (phe REAL/FAKE dùng làm lập luận) lẫn điểm
                 cuối.
             </p>
