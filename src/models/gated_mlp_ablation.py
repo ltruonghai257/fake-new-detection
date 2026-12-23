@@ -82,6 +82,7 @@ def replace_gated_mlps(
                         "parameters_after": after,
                     }
                 )
+                replacement.to(child.gate_proj.weight.device)
                 setattr(parent, name, replacement)
             else:
                 visit(child, path)
