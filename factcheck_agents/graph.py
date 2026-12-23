@@ -11,6 +11,7 @@ import os
 import uuid
 
 from langgraph.graph import END, START, StateGraph
+from langgraph.types import StreamWriter
 
 logger = logging.getLogger(__name__)
 
@@ -96,7 +97,7 @@ def build_graph(checkpointer=None):
     return g.compile(checkpointer=checkpointer)
 
 
-def debate_node(state: FactCheckState) -> dict:
+def debate_node(state: FactCheckState, writer: StreamWriter = lambda _: None) -> dict:
     """Run convergence-driven debate between real/fake advocate agents.
 
     The advocates (``real_advocate`` / ``fake_advocate``) are single-turn
@@ -149,16 +150,19 @@ def debate_node(state: FactCheckState) -> dict:
             break
         if down[speaker]:
             speaker = other[speaker]
+        writer({"type": "turn_start", "agent": f"{speaker}_advocate", "round": len(turns) // 2})
         try:
             out = agents[speaker]({**state, "debate_turns": turns, "debate_role": speaker})
         except AgentUnavailableError:
             down[speaker] = True
             turns.append({"agent": f"{speaker}_advocate", "error": "agent_unavailable"})
+            writer({"type": "turn", "turn": turns[-1]})
             logger.warning("[Debate] %s_advocate unavailable — partial debate", speaker)
             continue
         turn = out.get("debate_turn")
         if turn is not None:
             turns.append(turn)
+        writer({"type": "turn", "turn": turn or {"agent": f"{speaker}_advocate"}})
         if turn is None or turn.get("error"):
             if turn is not None:
                 logger.error(

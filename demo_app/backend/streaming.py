@@ -150,9 +150,44 @@ async def sse_stream(
             # Pass request_id as thread_id so each SSE request gets isolated checkpoint state
             stream_config = {"configurable": {"thread_id": request_id}}
 
-            for chunk in graph.stream(state, config=stream_config):
+            def _start_stage(stage: str | None) -> None:
+                if stage and stage not in emitted_stages:
+                    emitted_stages.add(stage)
+                    _post({"type": "stage_start", "name": stage})
+
+            if use_evidence:
+                _start_stage("evidence_retrieval")
+
+            # "custom" carries debate turns while the debate node is still running
+            for mode, chunk in graph.stream(
+                state, config=stream_config, stream_mode=["updates", "custom"]
+            ):
                 if done.is_set():
                     break
+                if mode == "custom":
+                    _start_stage("debate")
+                    if chunk["type"] == "turn_start":
+                        _post(chunk)
+                        continue
+                    turn = chunk["turn"]
+                    # argument field (new structured format); fallback to text for compat
+                    text = turn.get("argument") or turn.get("text", "")
+                    for text_chunk in rechunk(text, 8):
+                        if done.is_set():
+                            break
+                        time.sleep(0.02)  # ~20 ms per chunk (D-01)
+                        _post({"type": "chunk", "text": text_chunk})
+                    _post(
+                        {
+                            "type": "turn_end",
+                            "agent": turn.get("agent", ""),
+                            "round": turn.get("round", 0),
+                            "verdict": turn.get("verdict"),
+                            "confidence": turn.get("confidence"),
+                            "concession": turn.get("concession"),
+                        }
+                    )
+                    continue
                 node_name, node_output = next(iter(chunk.items()))
                 if node_output is None:
                     continue  # LangGraph 1.2.x emits None for nodes returning {} (no-op updates)
@@ -177,9 +212,7 @@ async def sse_stream(
 
                 # Emit stage_start for node transitions (D-09, D-10)
                 stage = NODE_STAGE_MAP.get(node_name)
-                if stage and stage not in emitted_stages:
-                    emitted_stages.add(stage)
-                    _post({"type": "stage_start", "name": stage})
+                _start_stage(stage)
 
                 # Emit stage_log: human-readable summary of what this node produced
                 log_msg = _summarize_node(node_name, node_output, accumulated)
@@ -192,37 +225,32 @@ async def sse_stream(
                         }
                     )
 
-                # Debate turn re-chunking (D-01)
+                # Emit model results to UI (for debate context display)
+                if node_name == "verify" and accumulated.get("model_results"):
+                    model_results = accumulated.get("model_results")
+                    formatted_results = []
+                    for r in model_results:
+                        if r.get("available"):
+                            formatted_results.append(
+                                {
+                                    "model": r.get("model"),
+                                    "label": r.get("label"),
+                                    "confidence": r.get("confidence"),
+                                    "probabilities": r.get("probabilities"),
+                                    "similarity_score": r.get("similarity_score"),
+                                    "ambiguity_weight": r.get("ambiguity_weight"),
+                                    "attention_weights": r.get("attention_weights"),
+                                }
+                            )
+                    if formatted_results:
+                        _post(
+                            {
+                                "type": "model_results",
+                                "results": formatted_results,
+                            }
+                        )
+
                 if node_name == "debate":
-                    for turn in node_output.get("debate_turns", []):
-                        if done.is_set():
-                            break
-                        _post(
-                            {
-                                "type": "turn_start",
-                                "agent": turn.get("agent", ""),
-                                "round": turn.get("round", 0),
-                                "verdict": turn.get("verdict"),
-                                "confidence": turn.get("confidence"),
-                            }
-                        )
-                        # argument field (new structured format); fallback to text for compat
-                        text = turn.get("argument") or turn.get("text", "")
-                        for text_chunk in rechunk(text, 8):
-                            if done.is_set():
-                                break
-                            time.sleep(0.02)  # ~20 ms per chunk (D-01)
-                            _post({"type": "chunk", "text": text_chunk})
-                        _post(
-                            {
-                                "type": "turn_end",
-                                "agent": turn.get("agent", ""),
-                                "round": turn.get("round", 0),
-                                "verdict": turn.get("verdict"),
-                                "confidence": turn.get("confidence"),
-                                "concession": turn.get("concession"),
-                            }
-                        )
                     # Emit convergence event after all turns
                     if node_output.get("debate_converged"):
                         _post(
@@ -233,31 +261,6 @@ async def sse_stream(
                                 ),
                             }
                         )
-
-            # Emit model results to UI (for debate context display)
-            if accumulated.get("model_results"):
-                model_results = accumulated.get("model_results")
-                formatted_results = []
-                for r in model_results:
-                    if r.get("available"):
-                        formatted_results.append(
-                            {
-                                "model": r.get("model"),
-                                "label": r.get("label"),
-                                "confidence": r.get("confidence"),
-                                "probabilities": r.get("probabilities"),
-                                "similarity_score": r.get("similarity_score"),
-                                "ambiguity_weight": r.get("ambiguity_weight"),
-                                "attention_weights": r.get("attention_weights"),
-                            }
-                        )
-                if formatted_results:
-                    _post(
-                        {
-                            "type": "model_results",
-                            "results": formatted_results,
-                        }
-                    )
 
             # Extract per-model labels and probabilities for UI display
             model_results = accumulated.get("model_results") or []
