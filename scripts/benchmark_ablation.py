@@ -268,6 +268,7 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--exclude-gold", action="store_true", help="hide the claim's own article from RAG (harder)")
     ap.add_argument("--stance", action="store_true", help="LLM tags each retrieved passage support/refute -> evidence_real/evidence_fake")
+    ap.add_argument("--debate-only", action="store_true", help="run only the two +debate arms")
     ap.add_argument("--phobert", action="store_true", help="also use PhoBERT in the evaluator agent")
     ap.add_argument("--resume", type=str, default=None, help="run dir to resume / re-report")
     a = ap.parse_args()
@@ -328,7 +329,7 @@ def main() -> None:
     lock = threading.Lock()
 
     def work(c: dict) -> None:
-        todo = [(n, d, e) for n, d, e in ARMS if (c["id"], n) not in done]
+        todo = [(n, d, e) for n, d, e in ARMS if (c["id"], n) not in done and (d or not a.debate_only)]
         if not todo:
             return
         try:

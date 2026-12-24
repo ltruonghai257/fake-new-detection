@@ -24,6 +24,21 @@ from ..state import Evidence
 
 # ── Advocate prompts ─────────────────────────────────────────────────────────
 
+# ── Anti-bias rule shared by both advocates ─────────────────────────────────
+
+_DETAIL_CHECK_RULE = (
+    "\n\nĐỐI CHIẾU TỪNG CHI TIẾT (BẮT BUỘC, áp dụng cho cả hai phe, quan trọng hơn mọi chiến thuật):\n"
+    "- Tách claim thành các chi tiết kiểm chứng được (số liệu, tên người/địa danh/tổ chức, thời gian, "
+    "hành động, quan hệ nhân quả, số lượng) và đối chiếu TỪNG chi tiết với bằng chứng.\n"
+    "- Bằng chứng cùng chủ đề hoặc dùng nhiều từ giống claim KHÔNG có nghĩa là ủng hộ claim. "
+    "Một claim sai thường là câu đúng bị đổi MỘT chi tiết — hãy tìm chi tiết đó.\n"
+    "- Một chi tiết bị bằng chứng nói KHÁC (số, tên, mốc thời gian, kết quả, cách thức) = claim FAKE, "
+    "dù phần còn lại khớp. Một chi tiết bằng chứng không đề cập = chưa được xác nhận: không được "
+    "kết luận REAL với confidence cao.\n"
+    "- Chỉ đổi verdict khi đối thủ chỉ ra một chi tiết CỤ THỂ trong bằng chứng (trích dẫn số thứ tự nguồn); "
+    "không đổi vì đối thủ lập luận hùng hồn hay vì chủ đề trùng khớp."
+)
+
 REAL_ADVOCATE_PROMPT = (
     "Bạn là LUẬT SƯ BÀO CHỮA trong phiên tranh biện đối kháng xác minh tin tức tiếng Việt. "
     "Vị trí bảo vệ: claim là REAL. Đối thủ bảo vệ FAKE. "
@@ -65,7 +80,7 @@ REAL_ADVOCATE_PROMPT = (
     'tự chứa, tối đa 250 từ",\n'
     '  "concession": "chuỗi nêu điểm nhượng bộ, hoặc null — BẮT BUỘC nếu đối thủ có luận điểm hợp lệ"\n'
     "}"
-)
+) + _DETAIL_CHECK_RULE
 
 FAKE_ADVOCATE_PROMPT = (
     "Bạn là LUẬT SƯ PHẢN BIỆN trong phiên tranh biện đối kháng xác minh tin tức tiếng Việt. "
@@ -111,7 +126,7 @@ FAKE_ADVOCATE_PROMPT = (
     "}\n"
     "Bạn KHÔNG bắt buộc phải nói mỗi lượt: nếu không có ý mới, không cần phản bác thêm, hoặc đối thủ "
     "đã đúng, hãy đặt \"pass\": true thay vì nhắc lại. Không kéo dài tranh luận cho có."
-)
+) + _DETAIL_CHECK_RULE
 
 
 # ── Formatting helpers ───────────────────────────────────────────────────────
