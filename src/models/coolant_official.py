@@ -41,15 +41,22 @@ class GatedMLP(nn.Module):
     """
 
     def __init__(
-        self, in_dim: int, hidden_dim: int, out_dim: int, dropout: float = 0.0
+        self,
+        in_dim: int,
+        hidden_dim: int,
+        out_dim: int,
+        dropout: float = 0.0,
+        use_layernorm: bool = True,
     ):
         super().__init__()
+        self.norm = nn.LayerNorm(in_dim) if use_layernorm else nn.Identity()
         self.gate_proj = nn.Linear(in_dim, hidden_dim, bias=False)
         self.up_proj = nn.Linear(in_dim, hidden_dim, bias=False)
         self.down_proj = nn.Linear(hidden_dim, out_dim, bias=False)
         self.dropout = nn.Dropout(dropout) if dropout > 0 else nn.Identity()
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
+        x = self.norm(x)
         x = F.silu(self.gate_proj(x)) * self.up_proj(x)
         x = self.dropout(x)
         return self.down_proj(x)

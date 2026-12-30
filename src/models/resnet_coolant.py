@@ -160,6 +160,8 @@ def patch_clip_projection(clip_module, target_dim, is_image=True):
     if isinstance(proj, GatedMLP):
         # SwiGLU projection: replace the two input projections (gate & up) to
         # accept target_dim. down_proj (hidden -> out) is unchanged.
+        if isinstance(proj.norm, nn.LayerNorm):
+            proj.norm = nn.LayerNorm(target_dim)
         proj.gate_proj = nn.Linear(
             target_dim,
             proj.gate_proj.out_features,

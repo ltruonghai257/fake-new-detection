@@ -34,6 +34,9 @@ ABLATION_GATES = {
     "only_post_cmf": {"cl_projection": False, "post_cmf": True, "final_classifier": False},
     "only_final_classifier": {"cl_projection": False, "post_cmf": False, "final_classifier": True},
     "all_off": {"cl_projection": False, "post_cmf": False, "final_classifier": False},
+    # LayerNorm isolation (mục 8): whole-model variants
+    "swiglu_no_layernorm": {"cl_projection": "gated_no_ln", "post_cmf": "gated_no_ln", "final_classifier": "gated_no_ln"},
+    "mlp_layernorm": {"cl_projection": "mlp_ln", "post_cmf": "mlp_ln", "final_classifier": "mlp_ln"},
 }
 
 
@@ -355,7 +358,8 @@ def run_one_ablation(name, config, loaders, device, helpers, uploader=None):
         "completed_at": datetime.now().isoformat(),
     })
     if uploader:
-        url = uploader.upload(run_dir, f"coolant-gate-{name}-seed-{seed}")
+        tag = config.get("experiment_tag", "")
+        url = uploader.upload(run_dir, f"coolant-gate{tag}-{name}-seed-{seed}")
         _json_dump(run_dir / "upload.json", {"url": url, "uploaded_at": datetime.now().isoformat()})
         print(f"UPLOADED {name}: {url}", flush=True)
     del model, optimizers, schedulers
