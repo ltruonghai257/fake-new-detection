@@ -125,11 +125,12 @@ FAKE_ADVOCATE_PROMPT = (
     '  "pass": false                  // true nếu KHÔNG còn luận điểm mới đáng nói (khi đó để argument rỗng)\n'
     "}\n"
     "Bạn KHÔNG bắt buộc phải nói mỗi lượt: nếu không có ý mới, không cần phản bác thêm, hoặc đối thủ "
-    "đã đúng, hãy đặt \"pass\": true thay vì nhắc lại. Không kéo dài tranh luận cho có."
+    'đã đúng, hãy đặt "pass": true thay vì nhắc lại. Không kéo dài tranh luận cho có.'
 ) + _DETAIL_CHECK_RULE
 
 
 # ── Formatting helpers ───────────────────────────────────────────────────────
+
 
 def _format_evidence(evidence: List[Evidence]) -> str:
     """Format evidence list with tier tags for advocate prompts."""
@@ -262,6 +263,7 @@ def _append_turn(request_id: str, turn: dict) -> None:
 
 # ── D-09: Role-specific COOLANT injection ────────────────────────────────────
 
+
 def _get_coolant_result(model_results: List[dict]) -> Optional[dict]:
     """Extract COOLANT result from model_results if available."""
     for r in model_results:
@@ -321,7 +323,9 @@ def _format_coolant_for_role(
     amb_weight = coolant.get("ambiguity_weight")
     attn = coolant.get("attention_weights") or {}
     attn_text = ""
-    if attn and all(isinstance(attn.get(k), (int, float)) for k in ("text", "image", "cross")):
+    if attn and all(
+        isinstance(attn.get(k), (int, float)) for k in ("text", "image", "cross")
+    ):
         attn_text = (
             f"- Trọng số attention: text={attn['text']:.2f}, "
             f"image={attn['image']:.2f}, cross={attn['cross']:.2f}\n"
@@ -334,8 +338,12 @@ def _format_coolant_for_role(
     if sim_score is not None:
         internals += f"- Độ tương đồng text-ảnh (similarity): {sim_score:.2f}\n"
     if amb_weight is not None:
-        amb_label = "CAO — model không chắc chắn" if amb_weight > 0.6 else "THẤP — model tự tin"
-        internals += f"- Độ mơ hồ cross-modal (ambiguity): {amb_weight:.2f} ({amb_label})\n"
+        amb_label = (
+            "CAO — model không chắc chắn" if amb_weight > 0.6 else "THẤP — model tự tin"
+        )
+        internals += (
+            f"- Độ mơ hồ cross-modal (ambiguity): {amb_weight:.2f} ({amb_label})\n"
+        )
     internals += attn_text
     # similarity_score separates matched/mismatched pairs better than the label
     # (matched pairs ~0.3-0.5, mismatched <~0.15); the label is biased to FAKE.
@@ -406,6 +414,7 @@ def _format_coolant_for_role(
 
 # ── D-10: Anti-repetition ────────────────────────────────────────────────────
 
+
 def _sentences(text: str) -> List[str]:
     import re
 
@@ -444,6 +453,7 @@ def _format_prior_claims(claims: List[str]) -> str:
 
 # ── D-11: Structured opponent interaction ─────────────────────────────────────
 
+
 def _format_opponent_structured(turns: List[dict]) -> str:
     """Format the last opponent argument in a structured format that enforces
     citation → rebuttal → new point flow.
@@ -481,6 +491,7 @@ def _format_opponent_structured(turns: List[dict]) -> str:
 
 # ── D-12: Truth vs fake sources + unanimity doubt ────────────────────────────
 
+
 def _domain(url: str) -> str:
     from urllib.parse import urlparse
 
@@ -506,16 +517,22 @@ def _assess_source_unanimity(
     if len(allev) == 1:
         reasons.append("chỉ có DUY NHẤT một nguồn")
     elif not fake:
-        reasons.append("TẤT CẢ nguồn đều là nguồn chính thống, không có nguồn đối lập nào")
+        reasons.append(
+            "TẤT CẢ nguồn đều là nguồn chính thống, không có nguồn đối lập nào"
+        )
     elif not real:
-        reasons.append("TẤT CẢ nguồn đều là nguồn không chính thống/bị gắn cờ, không có nguồn chính thống")
+        reasons.append(
+            "TẤT CẢ nguồn đều là nguồn không chính thống/bị gắn cờ, không có nguồn chính thống"
+        )
     domains = {_domain(e.get("url", "")) for e in allev if e.get("url")}
     if len(allev) >= 2 and len(domains) == 1:
         reasons.append(f"mọi nguồn đều từ cùng một domain ({next(iter(domains))})")
     heads = [(e.get("snippet") or "").strip().lower()[:80] for e in allev]
     heads = [h for h in heads if h]
     if len(heads) >= 2 and len(set(heads)) < len(heads):
-        reasons.append("nhiều nguồn có đoạn trích trùng nhau (sao chép lại cùng một tin)")
+        reasons.append(
+            "nhiều nguồn có đoạn trích trùng nhau (sao chép lại cùng một tin)"
+        )
     if not reasons:
         return None
     return (
@@ -607,7 +624,9 @@ def _invoke_advocate_with_novelty(
             best = (overlap, content, data)
         if overlap <= _NOVELTY_MAX_OVERLAP or not turns:
             return content, data, attempt + 1
-        quoted = "\n".join(f"  - {r[:200]}" for r in repeated[:5]) or "  (nhiều ý trùng)"
+        quoted = (
+            "\n".join(f"  - {r[:200]}" for r in repeated[:5]) or "  (nhiều ý trùng)"
+        )
         msg = (
             user_message
             + f"\n\n⛔ BẢN NHÁP TRƯỚC BỊ TỪ CHỐI VÌ LẶP LẠI ({overlap:.0%} nội dung đã được nói). "
@@ -620,6 +639,7 @@ def _invoke_advocate_with_novelty(
 
 
 # ── Main message builder ──────────────────────────────────────────────────────
+
 
 def _build_advocate_user_message(
     statement: str,
@@ -639,7 +659,9 @@ def _build_advocate_user_message(
     """
     model_output_text = _format_model_results_verdict(model_results)
     if evidence_real is not None or evidence_fake is not None:
-        all_evidence_text = _format_sources_split(evidence_real or [], evidence_fake or [])
+        all_evidence_text = _format_sources_split(
+            evidence_real or [], evidence_fake or []
+        )
     else:
         all_evidence_text = _format_evidence(all_evidence)
     history_text = _format_history(turns)
